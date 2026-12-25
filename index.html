@@ -16,541 +16,355 @@
       --ink-muted: #5b6472;
       --border-light: #eadec8;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
+    * { box-sizing: border-box; }
+    html, body {
       margin: 0;
       padding: 0;
       min-height: 100%;
       width: 100%;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--ink-main);
-      background-color: #fffdf9;
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(255, 224, 158, 0.45) 0%, transparent 40%),
-        radial-gradient(circle at 88% 12%, rgba(198, 241, 214, 0.42) 0%, transparent 42%),
-        radial-gradient(circle at 50% 95%, rgba(255, 212, 206, 0.32) 0%, transparent 48%),
-        linear-gradient(180deg, #fffdf9 0%, #fff8eb 52%, #f8fcf9 100%);
+      background: linear-gradient(180deg, #fffdf9 0%, #fff8eb 52%, #f8fcf9 100%);
       overflow-x: hidden;
     }
-
     .light-card {
       background: var(--card-bg);
       border: 1.5px solid var(--border-light);
       border-radius: 22px;
       box-shadow: 0 10px 28px rgba(138, 104, 46, 0.07);
     }
-
     .light-subcard {
       background: var(--card-soft);
       border: 1.5px solid #efe3cc;
       border-radius: 16px;
     }
-
-    .cat-theme-ambo {
-      --cat-accent: #c62828;
-      --cat-bg: #fff3f3;
-      --cat-border: #f3b8b8;
-      --cat-badge-bg: #ffe2e2;
-      --cat-badge-text: #9e1b1b;
-    }
-
-    .cat-theme-terna {
-      --cat-accent: #167c49;
-      --cat-bg: #eefbf3;
-      --cat-border: #a7e3c1;
-      --cat-badge-bg: #d4f5e2;
-      --cat-badge-text: #115c36;
-    }
-
-    .cat-theme-quaterna {
-      --cat-accent: #1d63b8;
-      --cat-bg: #eff6ff;
-      --cat-border: #b6d4fb;
-      --cat-badge-bg: #dbeafe;
-      --cat-badge-text: #164785;
-    }
-
-    .cat-theme-cinquina {
-      --cat-accent: #7e3af2;
-      --cat-bg: #f7f2ff;
-      --cat-border: #d5beff;
-      --cat-badge-bg: #ede2ff;
-      --cat-badge-text: #5821b5;
-    }
-
-    .cat-theme-tombola {
-      --cat-accent: #b77908;
-      --cat-bg: #fffbeb;
-      --cat-border: #f6d57a;
-      --cat-badge-bg: #fef0be;
-      --cat-badge-text: #855603;
-    }
-
-    .category-row-card {
-      border-radius: 14px;
-      border: 1.5px solid #ece0c8;
-      background: #fffefa;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .category-row-card.is-active {
-      background: var(--cat-bg);
-      border-color: var(--cat-accent);
-      box-shadow: 0 6px 18px rgba(31, 41, 55, 0.08);
-      transform: translateY(-1px);
-    }
-
-    .category-pill-active {
-      background: var(--cat-badge-bg);
-      color: var(--cat-badge-text);
-      border: 1px solid var(--cat-border);
-    }
-
-    .mode-choice-btn {
-      background: #ffffff;
-      border: 2px solid #e5d5b5;
-      color: #334155;
-      border-radius: 16px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
-    }
-
-    .mode-choice-btn:hover {
-      transform: translateY(-1px);
-      border-color: #d4b882;
-    }
-
-    .mode-choice-btn.is-selected-digital {
-      background: #eefaf3;
-      border-color: #167c49;
-      color: #14532d;
-      box-shadow: 0 6px 16px rgba(22, 124, 73, 0.14);
-    }
-
-    .mode-choice-btn.is-selected-manual {
-      background: #eff6ff;
-      border-color: #1d63b8;
-      color: #1e3a8a;
-      box-shadow: 0 6px 16px rgba(29, 99, 184, 0.14);
-    }
-
-    .voice-choice-btn.is-selected-voice {
-      background: #fff3d6;
-      border-color: #d99b1e;
-      color: #7c4d03;
-      box-shadow: 0 4px 12px rgba(217, 155, 30, 0.16);
-    }
-
-    .voice-choice-btn:not(.is-selected-voice) {
-      background: #ffffff;
-      border-color: #e5d5b5;
-      color: #475569;
-    }
-
-    .cartella-box {
-      background: #fffdf8;
-      border: 1.5px solid #e9dcc2;
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .number-cell {
-      aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      background: #ffffff;
-      border: 2px solid #d9c7a3;
-      color: #111827;
-      font-weight: 900;
-      font-size: clamp(1rem, 2vw, 1.45rem);
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .number-cell.is-drawn {
-      background: #dc2626;
-      border-color: #991b1b;
-      color: #ffffff;
-      box-shadow: 0 3px 8px rgba(185, 28, 28, 0.25);
-    }
-
-    .number-cell.is-latest {
-      background: #16a34a;
-      border-color: #14532d;
-      color: #ffffff;
-      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.35);
-      transform: scale(1.08);
-    }
-
-    @keyframes drawnNumberZoomPop {
-      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(214, 50, 50, 0); }
-      22% { transform: scale(1.42); box-shadow: 0 18px 38px rgba(181, 33, 33, 0.26); }
-      68% { transform: scale(1.42); box-shadow: 0 18px 38px rgba(181, 33, 33, 0.26); }
-      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(214, 50, 50, 0); }
-    }
-
-    .is-zooming-drawn {
-      position: relative;
-      z-index: 35;
-      animation: drawnNumberZoomPop 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .number-cell.is-zooming-drawn {
-      background: #fef08a;
-      border-color: #c62828;
-      color: #991b1b;
-      box-shadow: 0 14px 28px rgba(181, 33, 33, 0.28);
-    }
-
     .btn-red {
       background: linear-gradient(180deg, #d63232 0%, #b52121 100%);
       color: #ffffff;
       border: 1px solid #991818;
       border-radius: 14px;
       font-weight: 800;
-      box-shadow: 0 6px 16px rgba(181, 33, 33, 0.22);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      transition: transform 0.1s ease, filter 0.15s ease;
     }
-
-    .btn-red:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
-
+    .btn-red:active { transform: scale(0.98); }
     .btn-green {
       background: linear-gradient(180deg, #258d58 0%, #196e43 100%);
       color: #ffffff;
       border: 1px solid #135634;
       border-radius: 14px;
       font-weight: 800;
-      box-shadow: 0 6px 16px rgba(25, 110, 67, 0.2);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      transition: transform 0.1s ease;
     }
-
-    .btn-green:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
-
+    .btn-green:active { transform: scale(0.98); }
     .btn-blue {
       background: linear-gradient(180deg, #2874d8 0%, #1956ab 100%);
       color: #ffffff;
       border: 1px solid #134182;
       border-radius: 14px;
       font-weight: 800;
-      box-shadow: 0 6px 16px rgba(25, 86, 171, 0.2);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      transition: transform 0.1s ease;
     }
-
-    .btn-blue:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
-
+    .btn-blue:active { transform: scale(0.98); }
     .btn-soft {
       background: #fff9ec;
       color: #2c3545;
       border: 1.5px solid #e5d4b3;
       border-radius: 12px;
       font-weight: 700;
-      transition: background-color 0.15s ease, transform 0.15s ease;
+      transition: transform 0.1s ease;
     }
-
-    .btn-soft:hover:not(:disabled) { background: #fff1d4; transform: translateY(-1px); }
-
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .collage-card {
+    .btn-soft:active { transform: scale(0.98); }
+    .btn-pink {
+      background: #fff1f2;
+      color: #9f1239;
+      border: 1.5px solid #fecdd3;
+      border-radius: 14px;
+      font-weight: 800;
+    }
+    .mode-card {
       background: #ffffff;
-      border: 1.5px solid #e8dac0;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 8px 20px rgba(138, 104, 46, 0.08);
+      border: 2px solid #e8dcc4;
+      border-radius: 16px;
+      transition: all 0.15s ease;
     }
-
-    .collage-photo-frame {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #fffaf0;
-      overflow: hidden;
-      border-bottom: 1px solid #efe3cc;
+    .mode-card.active {
+      background: #eefaf3;
+      border-color: #15803d;
     }
-
-    .collage-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .voice-btn {
+      background: #ffffff;
+      border: 2px solid #e8dcc4;
+      border-radius: 14px;
+      font-weight: 800;
+      color: #374151;
     }
-
+    .voice-btn.active {
+      background: #fff7dc;
+      border-color: #d9a021;
+      color: #7c4d03;
+    }
+    .board-cell {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 1.5px solid #e6d6b8;
+      background: #ffffff;
+      font-weight: 800;
+      color: #1f2937;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .board-cell.drawn {
+      background: #dc2626;
+      border-color: #991b1b;
+      color: #ffffff;
+    }
+    .board-cell.last {
+      background: #16a34a;
+      border-color: #14532d;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25);
+    }
     #toast-banner {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      z-index: 95;
+      z-index: 100;
       background: #1f2937;
       color: #ffffff;
       padding: 11px 18px;
       border-radius: 999px;
       font-size: 0.9rem;
       font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
       max-width: 92vw;
       text-align: center;
     }
-
-    #toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    body.tv-mode-active #top-header-card,
-    body.tv-mode-active #categories-panel,
-    body.tv-mode-active #memory-album-section,
-    body.tv-mode-active #board-section > div:first-child {
-      display: none !important;
-    }
-
-    body.tv-mode-active #game-screen > .grid > .lg\:col-span-5,
-    body.tv-mode-active #game-screen > .grid > .lg\:col-span-7 > section:not(#board-section) {
-      display: none !important;
-    }
-
-    body.tv-mode-active #game-screen {
-      max-width: 100vw;
-      padding: 10px 12px 20px;
-    }
-
-    body.tv-mode-active #game-screen > .grid {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    body.tv-mode-active #game-screen > .grid > .lg\:col-span-7 {
-      display: block !important;
-      width: 100%;
-      order: 2;
-    }
-
-    body.tv-mode-active #board-section {
-      display: block !important;
-      padding: 12px;
-      border-radius: 18px;
-    }
-
-    body.tv-mode-active #board-1-90 {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    @media (min-width: 768px) {
-      body.tv-mode-active #board-1-90 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
-      }
-    }
-
-    body.tv-mode-active .cartella-box {
-      padding: 8px;
-    }
-
-    body.tv-mode-active .number-cell {
-      aspect-ratio: auto;
-      min-height: 44px;
-      border-radius: 10px;
-      font-size: clamp(1rem, 2.2vw, 1.45rem);
-      font-weight: 900;
-      background: #f3ead8;
-      border: 1.5px solid #dfd1b5;
-      color: #3f3626;
-      box-shadow: none;
-      transform: none;
-    }
-
-    body.tv-mode-active .number-cell.is-drawn {
-      background: #16a34a;
-      border-color: #14532d;
-      color: #ffffff;
-    }
-
-    body.tv-mode-active .number-cell.is-latest {
-      background: #15803d;
-      border-color: #fde047;
-      color: #ffffff;
-      box-shadow: 0 0 0 3px #fde047;
-      transform: none;
-    }
-
-    #tv-hud-bar { display: none; }
-
-    body.tv-mode-active #tv-hud-bar {
-      display: flex;
-      order: 1;
-      padding: 10px 14px;
-      border-radius: 16px;
-      border-width: 1.5px;
-      border-color: #e5d5b5;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    body.tv-mode-active #tv-hud-bar #tv-exit-mode-btn { display: none; }
-
-    #tv-quick-bar { display: none; }
-
-    body.tv-mode-active #tv-quick-bar {
-      display: flex;
-      order: 0;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 10px 12px;
-      border-radius: 16px;
-    }
-
-    #tv-bottom-controls { display: none; }
-
-    body.tv-mode-active #tv-bottom-controls {
-      display: flex;
-      order: 3;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 12px 14px;
-      border-radius: 18px;
+    #toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
   <div id="toast-banner" role="status" aria-live="polite"></div>
 
-  <!-- MODAL POP-UP CONTROLLA NUMERI (MODALITÀ TV) -->
-  <div id="tv-verify-popup-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="light-card w-full max-w-lg p-5 sm:p-6">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <span id="tv-popup-category-badge" class="category-pill-active px-3 py-1 rounded-full text-xs font-extrabold">
-          Categoria: Ambo
+  <!-- =========================================================
+       SCHERMATA 1: SETUP INIZIALE
+  ========================================================== -->
+  <section id="setup-view" class="min-h-screen p-3 sm:p-6 flex justify-center">
+    <div class="w-full max-w-xl light-card p-4 sm:p-6 space-y-5 self-start my-2">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold bg-[#fff3d6] text-[#8d5a06] border border-[#f2d492]">
+          TOMBOLA DI NATALE · 2026
         </span>
-        <button id="close-tv-verify-popup-btn" type="button" class="btn-soft py-1.5 px-3 text-xs cursor-pointer">
-          Torna alla plancia
+        <h1 class="text-2xl sm:text-3xl font-black text-[#1f2937] leading-tight">
+          Prepara la Tombolata Natalizia
+        </h1>
+        <p class="text-xs sm:text-sm text-[#5b6472]">
+          Scegli prima la modalità di gioco, poi i premi per categoria e la voce per gli annunci.
+        </p>
+      </div>
+
+      <!-- 1. Modalità di Gioco -->
+      <div class="light-subcard p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-black text-[#1f2937]">1. Modalità di Gioco</h2>
+          <span id="setup-mode-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#eefaf3] text-[#15643b] border border-[#b9e6cb]">
+            Tombola Digitale
+          </span>
+        </div>
+        <button id="mode-digital-btn" type="button" class="mode-card active w-full text-left p-4 cursor-pointer">
+          <div class="font-black text-[#14532d] text-base">Tombola Digitale</div>
+          <div class="text-xs sm:text-sm text-[#5b6472] mt-0.5">Estrazione automatica dei numeri da 1 a 90 sul tabellone.</div>
+        </button>
+        <button id="mode-manual-btn" type="button" class="mode-card w-full text-left p-4 cursor-pointer">
+          <div class="font-black text-[#1f2937] text-base">Tombola Manuale</div>
+          <div class="text-xs sm:text-sm text-[#5b6472] mt-0.5">Inserisci tu di volta in volta i numeri estratti dal sacchetto.</div>
         </button>
       </div>
-      <h2 class="text-lg sm:text-xl font-black text-[#1f2937] mb-1">Controlla Numeri Dichiarati</h2>
-      <p class="text-xs text-[#5b6472] mb-3">Verifica i numeri usciti e torna subito alla plancia TV.</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
-        <select id="tv-popup-winner-select" class="rounded-xl border-2 border-[#e6d6b8] bg-white px-3 py-2 text-xs sm:text-sm font-bold text-[#1f2937]">
-          <option value="">Seleziona giocatore...</option>
-        </select>
-        <select id="tv-popup-category-select" class="rounded-xl border-2 border-[#e6d6b8] bg-[#fffdf8] px-3 py-2 text-xs sm:text-sm font-bold text-[#1f2937]">
-          <option value="ambo">Ambo (2 numeri)</option>
-          <option value="terna">Terna (3 numeri)</option>
-          <option value="quaterna">Quaterna (4 numeri)</option>
-          <option value="cinquina">Cinquina (5 numeri)</option>
-          <option value="tombola">Tombola (fino a 15)</option>
-        </select>
-      </div>
-      <div id="tv-popup-numbers-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3"></div>
-      <div class="flex gap-2">
-        <button id="tv-popup-check-btn" type="button" class="btn-green flex-1 py-3 px-4 text-sm cursor-pointer">Verifica &amp; Salva</button>
-        <button id="tv-popup-return-btn" type="button" class="btn-soft py-3 px-4 text-sm cursor-pointer">Ritorna alla plancia</button>
-      </div>
-      <div id="tv-popup-result-box" class="hidden mt-3 rounded-xl p-3 border-2 text-xs sm:text-sm font-bold"></div>
-    </div>
-  </div>
 
-  <!-- MODAL POP-UP MENU E TRADIZIONI NATALIZIE DAL MONDO -->
-  <div id="world-christmas-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="light-card w-full max-w-xl p-5 sm:p-7">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#eefaf3] text-[#15643b] border border-[#b9e6cb]">
-          Menu &amp; Tradizioni Natalizie dal Mondo
-        </span>
-        <span id="world-modal-category-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#fff3d6] text-[#8d5a06] border border-[#f2d492]">
-          Categoria completata
-        </span>
-      </div>
-      <h2 id="world-modal-title" class="text-xl sm:text-2xl font-black text-[#1f2937]">Piatto &amp; Tradizione di Natale</h2>
-      <p id="world-modal-place" class="text-sm font-extrabold text-[#c62828] mt-0.5 mb-3">Paese · Luogo</p>
-      <div class="light-subcard p-3.5 mb-3 space-y-2">
-        <div class="text-xs font-extrabold uppercase tracking-wide text-[#15643b]">Menu tipico natalizio</div>
-        <p id="world-modal-menu-desc" class="text-xs sm:text-sm text-[#1f2937] leading-relaxed"></p>
-      </div>
-      <div class="light-subcard p-3.5 mb-5 space-y-2">
-        <div class="text-xs font-extrabold uppercase tracking-wide text-[#1d63b8]">Tradizione &amp; Auguri dal mondo</div>
-        <p id="world-modal-tradition-desc" class="text-xs sm:text-sm text-[#334155] leading-relaxed"></p>
-        <p id="world-modal-greeting" class="text-xs sm:text-sm font-extrabold text-[#9e1b1b]"></p>
-      </div>
-      <button id="continue-next-category-btn" type="button" class="btn-green w-full py-3.5 px-5 text-sm sm:text-base cursor-pointer">
-        Continua alla categoria successiva
-      </button>
-    </div>
-  </div>
-
-  <!-- MODAL QR CODE & CARTELLE DIGITALI -->
-  <div id="qr-share-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="light-card w-full max-w-2xl p-5 sm:p-7 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#eff6ff] text-[#1e3a8a] border border-[#bfdbfe]">
-          Condivisione Ibrida · Fisica &amp; Digitale
-        </span>
-        <button id="close-qr-modal-btn" type="button" class="btn-soft py-1.5 px-3 text-xs cursor-pointer">Chiudi</button>
-      </div>
-      <h2 class="text-xl sm:text-2xl font-black text-[#1f2937] mb-1">QR Code &amp; Cartelle Digitali</h2>
-      <p class="text-xs sm:text-sm text-[#5b6472] mb-4">
-        Codice Stanza: <strong id="qr-room-code" class="text-[#b52121]">NATALE-26</strong> · Inquadra il QR Code per unirti o controlla le cartelle casuali dei giocatori.
-      </p>
-      <div class="flex flex-col sm:flex-row items-center gap-4 light-subcard p-4 mb-4">
-        <img id="qr-code-image" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=TOMBOLA-NATALE-2026" alt="QR Code Tombola"
-          class="w-36 h-36 rounded-xl border-2 border-[#e5d5b5] bg-white p-1 shrink-0"
-          onerror="this.onerror=null;this.src='https://placehold.co/160x160/fffaf0/1e3a8a?text=QR+CODE';" />
-        <div class="text-xs sm:text-sm text-[#334155] space-y-2 w-full">
-          <p><strong>Come funziona:</strong> chi usa la <strong>cartella fisica</strong> continua a segnare sul tavolo, mentre chi sceglie la <strong>cartella digitale</strong> ha un <strong>QR dedicato</strong> per aprire solo la propria cartella da 15 numeri.</p>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="copy-room-code-btn" type="button" class="btn-soft py-2 px-3.5 text-xs cursor-pointer">Copia codice stanza</button>
-            <select id="qr-player-filter-select" class="rounded-xl border-2 border-[#d9c7a3] bg-white px-3 py-1.5 text-xs font-extrabold text-[#1f2937]">
-              <option value="all">Mostra tutte le cartelle (TV)</option>
-            </select>
-            <button id="clear-player-focus-btn" type="button" class="btn-soft py-2 px-3 text-xs cursor-pointer hidden">Mostra tutte</button>
+      <!-- 2. Quantità Premi per Categoria -->
+      <div class="light-subcard p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <h2 class="text-base sm:text-lg font-black text-[#1f2937]">2. Quantità Premi per Categoria</h2>
+          <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-white text-[#5b6472] border border-[#e5d5b5] text-center leading-tight">
+            Minimo 1<br />Tombola
+          </span>
+        </div>
+        <div class="flex items-center justify-between gap-3 bg-white border border-[#efe3cc] rounded-2xl p-3">
+          <div>
+            <div class="font-black text-[#b91c1c]">Ambo</div>
+            <div class="text-xs text-[#5b6472]">2 numeri uguali sulla riga</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-target="prize-ambo" data-step="-1" data-min="0" class="prize-step-btn btn-soft w-10 h-11 text-lg flex items-center justify-center cursor-pointer" aria-label="Diminuisci Ambo">−</button>
+            <input id="prize-ambo" type="number" min="0" value="1" class="w-12 h-11 text-center font-black rounded-xl border-2 border-[#e6d6b8] bg-[#fffdf8]" />
+            <button type="button" data-target="prize-ambo" data-step="1" data-min="0" class="prize-step-btn btn-soft w-10 h-11 text-lg flex items-center justify-center cursor-pointer" aria-label="Aumenta Ambo">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-3 bg-white border border-[#efe3cc] rounded-2xl p-3">
+          <div>
+            <div class="font-black text-[#15803d]">Terna</div>
+            <div class="text-xs text-[#5b6472]">3 numeri uguali sulla riga</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-target="prize-terna" data-step="-1" data-min="0" class="prize-step-btn btn-soft w-10 h-11 text-lg flex items-center justify-center cursor-pointer" aria-label="Diminuisci Terna">−</button>
+            <input id="prize-terna" type="number" min="0" value="1" class="w-12 h-11 text-center font-black rounded-xl border-2 border-[#e6d6b8] bg-[#fffdf8]" />
+            <button type="button" data-target="prize-terna" data-step="1" data-min="0" class="prize-step-btn btn-soft w-10 h-11 text-lg flex items-center justify-center cursor-pointer" aria-label="Aumenta Terna">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-3 bg-white border border-[#efe3cc] rounded-2xl p-3">
+          <div>
+            <div class="font-black text-[#1d4ed8]">Quaterna</div>
+            <div class="text-xs text-[#5b6472]">4 numeri uguali sulla riga</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-target="prize-quaterna" data-step="-1" data-min="0" class="prize-step-btn btn-soft w-10 h-11 text-lg flex items-center justify-center cursor-pointer" aria-label="Diminuisci Quaterna">−</button>
+            <input id="prize-quaterna" type="number" min="0" value="1" class="w-12 h-11 text-center font-black rounded-xl border-2 border-[#e6d6b8] bg-[#fffdf8]" />
+            <button type="button" data-target="prize-quaterna" data-step="1" data-min="0" class="prize-step-btn btn-soft w-10 h-11 text-lg flex items-center justify-center cursor-pointer" aria-label="Aumenta Quaterna">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-3 bg-white border border-[#efe3cc] rounded-2xl p-3">
+          <div>
+            <div class="font-black text-[#7e22ce]">Cinquina</div>
+            <div class="text-xs text-[#5b6472]">5 numeri uguali sulla riga</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-target="prize-cinquina" data-step="-1" data-min="0" class="prize-step-btn btn-soft w-10 h-11 text-lg flex items-center justify-center cursor-pointer" aria-label="Diminuisci Cinquina">−</button>
+            <input id="prize-cinquina" type="number" min="0" value="1" class="w-12 h-11 text-center font-black rounded-xl border-2 border-[#e6d6b8] bg-[#fffdf8]" />
+            <button type="button" data-target="prize-cinquina" data-step="1" data-min="0" class="prize-step-btn btn-soft w-10 h-11 text-lg flex items-center justify-center cursor-pointer" aria-label="Aumenta Cinquina">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-3 bg-white border border-[#efe3cc] rounded-2xl p-3">
+          <div>
+            <div class="font-black text-[#b45309]">Tombola</div>
+            <div class="text-xs text-[#5b6472]">Tutti i numeri della cartella (almeno 1)</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-target="prize-tombola" data-step="-1" data-min="1" class="prize-step-btn btn-soft w-10 h-11 text-lg flex items-center justify-center cursor-pointer" aria-label="Diminuisci Tombola">−</button>
+            <input id="prize-tombola" type="number" min="1" value="1" class="w-12 h-11 text-center font-black rounded-xl border-2 border-[#e6d6b8] bg-[#fffdf8]" />
+            <button type="button" data-target="prize-tombola" data-step="1" data-min="1" class="prize-step-btn btn-soft w-10 h-11 text-lg flex items-center justify-center cursor-pointer" aria-label="Aumenta Tombola">+</button>
           </div>
         </div>
       </div>
-      <div id="digital-cards-gallery" class="space-y-3"></div>
-    </div>
-  </div>
 
-  <!-- VISTA PRIVATA INTERATTIVA DA QR CODE (SU SMARTPHONE GIOCATORE) -->
-  <section id="player-qr-view" class="hidden min-h-screen p-4 sm:p-6 flex items-center justify-center">
-    <div class="light-card w-full max-w-2xl p-5 sm:p-7">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#eefaf3] text-[#15643b] border border-[#b9e6cb]">
-          Cartella Digitale Interattiva
-        </span>
-        <span id="pqv-room-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#fff3d6] text-[#8d5a06] border border-[#f2d492]">
-          Stanza: NATALE-26
-        </span>
-      </div>
-      <h1 class="text-xl sm:text-2xl font-black text-[#1f2937]">
-        <span id="pqv-player-name">Giocatore</span> · <span id="pqv-cartella-id" class="text-[#1d63b8]">QR-1</span>
-      </h1>
-      <p class="text-xs sm:text-sm text-[#5b6472] mt-1 mb-4">
-        Tocca ogni numero sulla tua cartella per segnarlo o deselezionarlo mentre escono.
-      </p>
-      <div class="cartella-box mb-4">
-        <div id="pqv-card-grid" class="grid grid-cols-9 gap-1.5"></div>
-      </div>
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="pqv-marked-count" class="text-xs sm:text-sm font-extrabold text-[#15643b]">Segnati: 0 / 15</span>
-        <div class="flex gap-2">
-          <button id="pqv-reset-marks-btn" type="button" class="btn-soft py-2 px-3.5 text-xs sm:text-sm cursor-pointer">Azzera segni</button>
-          <button id="pqv-scan-qr-btn" type="button" class="btn-blue py-2 px-3.5 text-xs sm:text-sm cursor-pointer">📷 Scansiona QR</button>
+      <!-- 3. Voce per gli Annunci -->
+      <div class="light-subcard p-4 space-y-3">
+        <h2 class="text-base sm:text-lg font-black text-[#1f2937]">3. Voce per gli Annunci</h2>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="voice-female-btn" type="button" class="voice-btn active py-3 px-3 text-sm cursor-pointer">Voce Donna</button>
+          <button id="voice-male-btn" type="button" class="voice-btn py-3 px-3 text-sm cursor-pointer">Voce Uomo</button>
         </div>
       </div>
+
+      <!-- 4. Giocatori in Partita -->
+      <div class="light-subcard p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-black text-[#1f2937]">4. Giocatori in Partita</h2>
+          <span id="setup-players-count" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#fff3d6] text-[#8d5a06] border border-[#f2d492]">1 giocatore</span>
+        </div>
+        <p class="text-xs text-[#5b6472]">
+          Puoi iniziare anche con <strong>1 solo giocatore</strong> (modalità solitaria) o aggiungere gli altri mano mano: per <strong>Cartella Fisica</strong> il N° cartella è obbligatorio, per <strong>Digitale (QR)</strong> viene assegnato in automatico.
+        </p>
+        <div id="setup-players-list" class="space-y-2.5"></div>
+        <div class="flex flex-col gap-2 pt-1">
+          <button id="add-player-btn" type="button" class="btn-soft w-full py-2.5 text-sm cursor-pointer">+ Aggiungi giocatore</button>
+          <button id="reset-players-btn" type="button" class="btn-soft w-full py-2.5 text-xs text-[#6b7280] cursor-pointer">Reinserisci cartelle</button>
+        </div>
+      </div>
+
+      <button id="start-game-btn" type="button" class="btn-green w-full py-4 text-base cursor-pointer">Inizia Tombolata</button>
     </div>
   </section>
 
-  <!-- MODAL SCANSIONE QR DA FOTO
+  <!-- =========================================================
+       SCHERMATA 2: GIOCO & TABELLONE
+  ========================================================== -->
+  <main id="game-view" class="hidden min-h-screen p-3 sm:p-6 flex justify-center">
+    <div class="w-full max-w-xl space-y-4 pb-10">
+      <!-- Header Partita -->
+      <section class="light-card p-4 sm:p-6 space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#fff3d6] text-[#8d5a06] border border-[#f2d492]">TOMBOLA DI NATALE · 2026</span>
+          <span id="header-mode-badge" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#eefaf3] text-[#15643b] border border-[#b9e6cb]">Tombola Digitale</span>
+          <span id="header-prize-badge" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#fff1f2] text-[#9f1239] border border-[#fecdd3]">Giochiamo per: l'ambo</span>
+          <span id="header-voice-badge" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#fff3d6] text-[#8d5a06] border border-[#f2d492]">Voce Donna</span>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black text-[#1f2937]">Tabellone &amp; Estrazione Natalizia</h1>
+          <p id="header-subtitle" class="text-xs sm:text-sm text-[#5b6472] mt-0.5">Pronti per estrarre il primo numero.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="open-qr-modal-btn" type="button" class="btn-blue py-2.5 px-4 text-xs sm:text-sm cursor-pointer">QR Code &amp; Cartelle</button>
+          <button id="toggle-music-btn" type="button" class="btn-soft py-2.5 px-4 text-xs sm:text-sm cursor-pointer">Canzoni: OFF</button>
+          <button id="next-song-btn" type="button" class="btn-soft py-2.5 px-4 text-xs sm:text-sm cursor-pointer">Cambia canzone</button>
+          <button id="save-game-btn" type="button" class="btn-soft py-2.5 px-4 text-xs sm:text-sm cursor-pointer">Salva partita</button>
+          <button id="open-settings-btn" type="button" class="btn-soft py-2.5 px-4 text-xs sm:text-sm cursor-pointer">Impostazioni</button>
+          <button id="new-game-btn" type="button" class="btn-green py-2.5 px-4 text-xs sm:text-sm cursor-pointer">Nuova tombolata</button>
+        </div>
+        <div class="text-xs text-[#5b6472] space-y-0.5 pt-1">
+          <div><strong class="text-[#15803d]">Canzoncina di sottofondo:</strong> <span id="current-song-name">Jingle Bells (Americana)</span></div>
+          <div>Annunci vocali dei soli numeri in italiano e spagnolo</div>
+        </div>
+      </section>
+
+      <!-- Estrazione Numero -->
+      <section class="light-card p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-black text-[#1f2937]">Estrazione Numero</h2>
+          <span id="drawn-count-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#fff3d6] text-[#8d5a06] border border-[#f2d492]">Estratti: 0 / 90</span>
+        </div>
+
+        <div class="light-subcard p-4 space-y-3">
+          <div class="flex items-center gap-4">
+            <div class="w-24 h-24 rounded-full border-4 border-[#dc2626] bg-white flex flex-col items-center justify-center shrink-0">
+              <span class="text-[10px] font-extrabold text-[#5b6472]">NUMERO</span>
+              <span id="current-number-display" class="text-3xl font-black text-[#dc2626]">--</span>
+            </div>
+            <div class="min-w-0 space-y-1">
+              <div id="current-number-title" class="text-base sm:text-lg font-black text-[#1f2937]">Nessun numero estratto</div>
+              <div id="current-number-desc" class="text-xs sm:text-sm text-[#5b6472]">Estrai o inserisci il primo numero per iniziare.</div>
+            </div>
+          </div>
+          <div class="border-t border-[#efe3cc] pt-2.5 space-y-1 text-xs sm:text-sm">
+            <div><strong class="text-[#991b1b]">Smorfia napoletana:</strong> <span id="smorfia-text">—</span></div>
+            <div id="christmas-phrase" class="italic text-[#15803d] font-semibold">Frase natalizia: in attesa del primo numero...</div>
+            <div class="text-[11px] font-extrabold text-[#5b6472] pt-1">ULTIMI ESTRATTI: <span id="recent-numbers-text">—</span></div>
+          </div>
+        </div>
+
+        <div id="manual-input-wrap" class="hidden flex gap-2">
+          <input id="manual-number-input" type="number" min="1" max="90" placeholder="Numero 1 - 90" class="flex-1 rounded-xl border-2 border-[#e6d6b8] bg-white px-4 py-3 font-black text-base" />
+          <button id="manual-add-btn" type="button" class="btn-red px-5 py-3 text-sm cursor-pointer">Segna</button>
+        </div>
+
+        <div class="space-y-2.5">
+          <button id="draw-number-btn" type="button" class="btn-red w-full py-4 text-base cursor-pointer">Estrai Numero</button>
+          <button id="repeat-last-btn" type="button" class="btn-soft w-full py-3 text-sm cursor-pointer">Ripeti numero</button>
+          <button id="repeat-all-btn" type="button" class="btn-soft w-full py-3 text-sm cursor-pointer">Ripeti numeri</button>
+          <button id="claim-prize-btn" type="button" class="btn-pink w-full py-3.5 text-sm cursor-pointer">Ho fatto Ambo!</button>
+        </div>
+      </section>
+
+      <!-- Categorie in Partita -->
+      <section class="light-card p-4 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-black text-[#1f2937]">Categorie in Partita</h2>
+          <span id="categories-active-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#fff1f2] text-[#9f1239] border border-[#fecdd3]">In corso: Ambo</span>
+        </div>
+        <div id="categories-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- Verifica Numeri Dichiarati -->
+      <section id="verify-section" class="light-card p-4 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-black text-[#1f2937]">Verifica Numeri Dichiarati</h2>
+          <button id="clear-verify-btn" type="button" class="btn-soft py-1.5 px-3 text-xs cursor-pointer">Svuota</button>
+        </div>
+        <div cla

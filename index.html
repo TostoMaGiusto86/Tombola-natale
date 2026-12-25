@@ -155,6 +155,37 @@
   <div id="toast-banner" role="status" aria-live="polite"></div>
 
   <!-- =========================================================
+       SCHERMATA CARTELLA DIGITALE QR (APERTA DA ALTRO DISPOSITIVO)
+  ========================================================== -->
+  <section id="player-qr-view" class="hidden min-h-screen p-4 sm:p-6 flex items-center justify-center">
+    <div class="light-card w-full max-w-2xl p-5 sm:p-7 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#eefaf3] text-[#15643b] border border-[#b9e6cb]">
+          Cartella Digitale Interattiva
+        </span>
+        <span id="pqv-room-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#fff3d6] text-[#8d5a06] border border-[#f2d492]">
+          Stanza: NATALE-86
+        </span>
+      </div>
+      <div>
+        <h1 class="text-xl sm:text-2xl font-black text-[#1f2937]">
+          <span id="pqv-player-name">Giocatore</span> · <span id="pqv-cartella-id" class="text-[#1d63b8]">QR-1</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-[#5b6472] mt-1">
+          Tocca ogni numero sulla tua cartella per segnarlo o deselezionarlo mentre escono.
+        </p>
+      </div>
+      <div class="light-subcard p-3 sm:p-4">
+        <div id="pqv-card-grid" class="grid grid-cols-9 gap-1.5"></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="pqv-marked-count" class="text-xs sm:text-sm font-extrabold text-[#15643b]">Segnati: 0 / 15</span>
+        <button id="pqv-reset-marks-btn" type="button" class="btn-soft py-2 px-4 text-xs sm:text-sm cursor-pointer">Azzera segni</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
        SCHERMATA 1: SETUP INIZIALE
   ========================================================== -->
   <section id="setup-view" class="min-h-screen p-3 sm:p-6 flex justify-center">
@@ -340,31 +371,4 @@
         </div>
 
         <div id="manual-input-wrap" class="hidden flex gap-2">
-          <input id="manual-number-input" type="number" min="1" max="90" placeholder="Numero 1 - 90" class="flex-1 rounded-xl border-2 border-[#e6d6b8] bg-white px-4 py-3 font-black text-base" />
-          <button id="manual-add-btn" type="button" class="btn-red px-5 py-3 text-sm cursor-pointer">Segna</button>
-        </div>
-
-        <div class="space-y-2.5">
-          <button id="draw-number-btn" type="button" class="btn-red w-full py-4 text-base cursor-pointer">Estrai Numero</button>
-          <button id="repeat-last-btn" type="button" class="btn-soft w-full py-3 text-sm cursor-pointer">Ripeti numero</button>
-          <button id="repeat-all-btn" type="button" class="btn-soft w-full py-3 text-sm cursor-pointer">Ripeti numeri</button>
-          <button id="claim-prize-btn" type="button" class="btn-pink w-full py-3.5 text-sm cursor-pointer">Ho fatto Ambo!</button>
-        </div>
-      </section>
-
-      <!-- Categorie in Partita -->
-      <section class="light-card p-4 sm:p-6 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-lg sm:text-xl font-black text-[#1f2937]">Categorie in Partita</h2>
-          <span id="categories-active-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#fff1f2] text-[#9f1239] border border-[#fecdd3]">In corso: Ambo</span>
-        </div>
-        <div id="categories-list" class="space-y-2.5"></div>
-      </section>
-
-      <!-- Verifica Numeri Dichiarati -->
-      <section id="verify-section" class="light-card p-4 sm:p-6 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-lg sm:text-xl font-black text-[#1f2937]">Verifica Numeri Dichiarati</h2>
-          <button id="clear-verify-btn" type="button" class="btn-soft py-1.5 px-3 text-xs cursor-pointer">Svuota</button>
-        </div>
-        <div cla
+          <input id="manual-number-input" type="number" min="1" max="90" placeholder="Numero 1 - 90" class="flex-1 rounded-xl bor

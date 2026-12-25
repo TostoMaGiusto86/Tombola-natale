@@ -524,6 +524,36 @@
     </div>
   </div>
 
+  <!-- VISTA PRIVATA INTERATTIVA DA QR CODE (SU SMARTPHONE GIOCATORE) -->
+  <section id="player-qr-view" class="hidden min-h-screen p-4 sm:p-6 flex items-center justify-center">
+    <div class="light-card w-full max-w-2xl p-5 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#eefaf3] text-[#15643b] border border-[#b9e6cb]">
+          Cartella Digitale Interattiva
+        </span>
+        <span id="pqv-room-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#fff3d6] text-[#8d5a06] border border-[#f2d492]">
+          Stanza: NATALE-26
+        </span>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-black text-[#1f2937]">
+        <span id="pqv-player-name">Giocatore</span> · <span id="pqv-cartella-id" class="text-[#1d63b8]">QR-1</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-[#5b6472] mt-1 mb-4">
+        Tocca ogni numero sulla tua cartella per segnarlo o deselezionarlo mentre escono.
+      </p>
+      <div class="cartella-box mb-4">
+        <div id="pqv-card-grid" class="grid grid-cols-9 gap-1.5"></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="pqv-marked-count" class="text-xs sm:text-sm font-extrabold text-[#15643b]">Segnati: 0 / 15</span>
+        <div class="flex gap-2">
+          <button id="pqv-reset-marks-btn" type="button" class="btn-soft py-2 px-3.5 text-xs sm:text-sm cursor-pointer">Azzera segni</button>
+          <button id="pqv-open-host-btn" type="button" class="btn-blue py-2 px-3.5 text-xs sm:text-sm cursor-pointer">Apri Tabellone</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SCHERMATA 1: IMPOSTAZIONI INIZIALI -->
   <section id="setup-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
     <div class="light-card w-full max-w-2xl p-6 sm:p-8">
@@ -549,4 +579,1672 @@
           </button>
           <button id="mode-manual-btn" type="button" class="mode-choice-btn p-3.5 text-left cursor-pointer">
             <div class="font-black text-sm sm:text-base">Tombola Manuale</div>
-    
+            <div class="text-xs text-[#5b6472] mt-0.5">Inserisci tu di volta in volta i numeri estratti dal sacchetto.</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="light-subcard p-4 sm:p-5 mb-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#1f2937]">2. Quantita Premi per Categoria</h2>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white border border-[#e7d7b7] text-[#6b5632]">Minimo 1 Tombola</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="setup-quantities-grid">
+          <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-[#eadcc2]">
+            <div><div class="font-extrabold text-[#c62828] text-sm">Ambo</div><div class="text-xs text-[#64748b]">2 numeri uguali sulla riga</div></div>
+            <input id="qty-ambo" type="number" min="0" max="20" value="1" class="w-20 text-center font-black text-base py-2 px-2 rounded-xl border-2 border-[#e5d5b5] bg-[#fffdf8] text-[#1f2937]" />
+          </div>
+          <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-[#eadcc2]">
+            <div><div class="font-extrabold text-[#167c49] text-sm">Terna</div><div class="text-xs text-[#64748b]">3 numeri uguali sulla riga</div></div>
+            <input id="qty-terna" type="number" min="0" max="20" value="1" class="w-20 text-center font-black text-base py-2 px-2 rounded-xl border-2 border-[#e5d5b5] bg-[#fffdf8] text-[#1f2937]" />
+          </div>
+          <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-[#eadcc2]">
+            <div><div class="font-extrabold text-[#1d63b8] text-sm">Quaterna</div><div class="text-xs text-[#64748b]">4 numeri uguali sulla riga</div></div>
+            <input id="qty-quaterna" type="number" min="0" max="20" value="1" class="w-20 text-center font-black text-base py-2 px-2 rounded-xl border-2 border-[#e5d5b5] bg-[#fffdf8] text-[#1f2937]" />
+          </div>
+          <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-[#eadcc2]">
+            <div><div class="font-extrabold text-[#7e3af2] text-sm">Cinquina</div><div class="text-xs text-[#64748b]">5 numeri uguali sulla riga</div></div>
+            <input id="qty-cinquina" type="number" min="0" max="20" value="1" class="w-20 text-center font-black text-base py-2 px-2 rounded-xl border-2 border-[#e5d5b5] bg-[#fffdf8] text-[#1f2937]" />
+          </div>
+          <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-[#eadcc2] sm:col-span-2">
+            <div><div class="font-extrabold text-[#b77908] text-sm">Tombola</div><div class="text-xs text-[#64748b]">Tutti i numeri della cartella (almeno 1)</div></div>
+            <input id="qty-tombola" type="number" min="1" max="20" value="1" class="w-24 text-center font-black text-base py-2 px-2 rounded-xl border-2 border-[#e5d5b5] bg-[#fffdf8] text-[#1f2937]" />
+          </div>
+        </div>
+      </div>
+
+      <div class="light-subcard p-4 sm:p-5 mb-6">
+        <div class="text-sm font-extrabold text-[#1f2937] mb-3">3. Voce per gli Annunci</div>
+        <div class="grid grid-cols-2 gap-3">
+          <button id="setup-voice-donna" type="button" class="voice-choice-btn is-selected-voice py-3 px-4 rounded-xl border-2 font-extrabold text-sm cursor-pointer">Voce Donna</button>
+          <button id="setup-voice-uomo" type="button" class="voice-choice-btn py-3 px-4 rounded-xl border-2 font-extrabold text-sm cursor-pointer">Voce Uomo</button>
+        </div>
+      </div>
+
+      <div class="light-subcard p-4 sm:p-5 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#1f2937]">4. Giocatori in Partita</h2>
+            <p class="text-xs text-[#5b6472] mt-0.5">
+              Puoi iniziare anche con <strong>1 solo giocatore</strong> (modalità solitaria) o aggiungere gli altri man mano: per <strong>Cartella Fisica</strong> il N° cartella è obbligatorio, per <strong>Digitale (QR)</strong> viene assegnato in automatico.
+            </p>
+          </div>
+          <span id="players-count-pill" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white text-[#8d5a06] border border-[#e7d7b7]">1 giocatore</span>
+        </div>
+        <div id="setup-players-list" class="space-y-2.5 mb-3"></div>
+        <div class="flex flex-wrap gap-2">
+          <button id="add-player-btn" type="button" class="btn-soft py-2 px-3.5 text-xs sm:text-sm cursor-pointer">+ Aggiungi giocatore</button>
+          <button id="generate-all-digital-btn" type="button" class="btn-blue py-2 px-3.5 text-xs sm:text-sm cursor-pointer">Genera cartelle casuali</button>
+          <button id="clear-player-cartellas-btn" type="button" class="btn-soft py-2 px-3.5 text-xs sm:text-sm cursor-pointer">Reinserisci cartelle</button>
+        </div>
+      </div>
+
+      <button id="start-game-btn" type="button" class="btn-red w-full py-4 px-6 text-base sm:text-lg cursor-pointer">Inizia la Tombolata</button>
+
+      <div id="resume-game-banner" class="hidden mt-4 light-subcard p-4 border-2 border-[#a7e3c1] bg-[#eefbf3] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="text-sm font-black text-[#14532d]">Partita salvata disponibile!</div>
+          <div id="resume-game-summary" class="text-xs text-[#15643b] mt-0.5">Puoi riprendere esattamente da dove avevi lasciato.</div>
+        </div>
+        <button id="resume-game-btn" type="button" class="btn-green py-2.5 px-5 text-sm cursor-pointer shrink-0">Riprendi Partita</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHERMATA 2: GIOCO PRINCIPALE -->
+  <main id="game-screen" class="hidden min-h-screen p-3 sm:p-5 lg:p-6 max-w-7xl mx-auto">
+    <header id="top-header-card" class="light-card p-4 sm:p-5 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#fff3d6] text-[#8b5a05] border border-[#efd190]">TOMBOLA DI NATALE · 2026</span>
+            <span id="active-mode-chip" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#eefaf3] text-[#15643b] border border-[#b9e6cb]">Tombola Digitale</span>
+            <span id="playing-for-badge" class="category-pill-active inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs sm:text-sm font-black">Giochiamo per: l'ambo</span>
+            <span id="active-voice-chip" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#fff3d6] text-[#7c4d03] border border-[#f2d492]">Voce Donna</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black text-[#1e293b]">Tabellone &amp; Estrazione Natalizia</h1>
+          <p id="header-substatus" class="text-xs sm:text-sm text-[#5b6472] mt-0.5">Pronti per estrarre il primo numero.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="open-qr-modal-btn" type="button" class="btn-blue py-2.5 px-3.5 text-xs sm:text-sm cursor-pointer">QR Code &amp; Cartelle</button>
+          <button id="toggle-music-btn" type="button" class="btn-soft py-2.5 px-3.5 text-xs sm:text-sm cursor-pointer">Canzoni: ON</button>
+          <button id="next-song-btn" type="button" class="btn-soft py-2.5 px-3.5 text-xs sm:text-sm cursor-pointer">Cambia canzone</button>
+          <button id="save-game-btn" type="button" class="btn-soft py-2.5 px-3.5 text-xs sm:text-sm cursor-pointer">Salva partita</button>
+          <button id="open-setup-btn" type="button" class="btn-soft py-2.5 px-3.5 text-xs sm:text-sm cursor-pointer">Impostazioni</button>
+          <button id="quick-new-tombolata-btn" type="button" class="btn-green py-2.5 px-3.5 text-xs sm:text-sm cursor-pointer">Nuova tombolata</button>
+        </div>
+      </div>
+
+      <div class="mt-3 pt-3 border-t border-[#f1e5cd] flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748b]">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-[#1f7a4c]">Canzoncina di sottofondo:</span>
+          <span id="current-song-title" class="font-semibold text-[#334155]">Jingle Bells (Americana)</span>
+        </div>
+        <span>Annunci vocali dei soli numeri in italiano e spagnolo</span>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div id="tv-quick-bar" class="light-card">
+        <div class="flex items-center gap-2">
+          <span id="tv-category-icon-badge" class="category-pill-active px-3 py-1.5 rounded-full text-xs sm:text-sm font-black">
+            🎲 Ambo
+          </span>
+          <span id="tv-category-remaining-pill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#fffaf0] text-[#5b6472] border border-[#e5d5b5]">
+            0/1 assegnati
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="tv-open-verify-popup-btn" type="button" class="btn-green py-2.5 px-4 text-xs sm:text-sm cursor-pointer">
+            Controlla Numeri
+          </button>
+          <button id="tv-top-exit-btn" type="button" class="btn-soft py-2.5 px-3 text-xs sm:text-sm cursor-pointer">
+            Esci da TV
+          </button>
+        </div>
+      </div>
+
+      <div id="tv-hud-bar" class="light-card p-4 sm:p-5 flex-col md:flex-row md:items-center md:justify-between gap-4 border-2 border-[#d63232]">
+        <div class="flex items-center gap-4">
+          <div class="w-20 h-20 rounded-full bg-[#fff3d6] border-4 border-[#d63232] flex flex-col items-center justify-center shrink-0">
+            <span class="text-[10px] font-extrabold uppercase text-[#64748b]">Ultimo</span>
+            <span id="tv-last-number" class="text-3xl font-black text-[#b52121]">--</span>
+          </div>
+          <div>
+            <div id="tv-category-label" class="text-xs font-extrabold uppercase tracking-wide text-[#15643b]">Giochiamo per: l'ambo</div>
+            <div id="tv-smorfia-summary" class="text-sm sm:text-base font-black text-[#9e1b1b] mt-0.5">Smorfia: —</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+          <button id="tv-draw-number-btn" type="button" class="btn-red py-3 px-5 text-sm sm:text-base cursor-pointer flex-1 sm:flex-initial">Estrai Numero</button>
+          <div id="tv-manual-controls" class="hidden flex items-center gap-2 flex-1 sm:flex-initial">
+            <input id="tv-manual-number-input" type="number" min="1" max="90" placeholder="N° 1-90"
+              class="w-24 rounded-xl border-2 border-[#bfdbfe] bg-white px-3 py-2.5 text-sm font-black text-[#1f2937] text-center" />
+            <button id="tv-submit-manual-btn" type="button" class="btn-blue py-2.5 px-4 text-sm cursor-pointer">Registra</button>
+          </div>
+          <button id="tv-exit-mode-btn" type="button" class="btn-soft py-3 px-4 text-sm cursor-pointer">Esci da TV</button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-5">
+        <section class="light-card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 id="draw-section-title" class="text-base sm:text-lg font-black text-[#1f2937]">Estrazione Numero</h2>
+            <span id="drawn-counter-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#fff4db] text-[#8e5c07] border border-[#efd395]">Estratti: 0 / 90</span>
+          </div>
+
+          <div class="light-subcard p-4 mb-4 flex items-start gap-4">
+            <div id="last-number-circle" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-full bg-white border-4 border-[#d63232] flex flex-col items-center justify-center shadow-sm">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b]">Numero</span>
+              <span id="last-number-display" class="text-2xl sm:text-3xl font-black text-[#b52121]">--</span>
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <div id="last-number-headline" class="text-base sm:text-lg font-black text-[#1f2937]">Nessun numero estratto</div>
+              <div id="last-number-translations" class="text-xs sm:text-sm text-[#5b6472] mt-0.5">Estrai o inserisci il primo numero per iniziare.</div>
+              <div class="mt-2.5 pt-2.5 border-t border-[#eadcc2] space-y-1">
+                <div id="last-number-smorfia" class="text-xs sm:text-sm font-black text-[#9e1b1b]">Smorfia napoletana: —</div>
+                <div id="last-number-xmas-joke" class="text-xs sm:text-sm font-semibold text-[#15643b] italic">Frase natalizia: in attesa del primo numero...</div>
+              </div>
+              <div class="text-[11px] font-bold text-[#64748b] mt-2 uppercase tracking-wide">
+                Ultimi estratti: <span id="recent-numbers-list" class="text-[#1f2937]">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="digital-draw-controls">
+            <button id="draw-number-btn" type="button" class="btn-red w-full py-3.5 px-5 text-base cursor-pointer mb-2.5">Estrai Numero</button>
+          </div>
+
+          <div id="manual-draw-controls" class="hidden mb-2.5">
+            <label for="manual-number-input" class="block text-xs font-extrabold text-[#1e3a8a] mb-1.5">Inserisci manualmente il numero uscito (1 - 90)</label>
+            <div class="flex gap-2">
+              <input id="manual-number-input" type="number" min="1" max="90" placeholder="Es. 25" class="flex-1 rounded-xl border-2 border-[#bfdbfe] bg-white px-3.5 py-3 text-base font-black text-[#1f2937]" />
+              <button id="submit-manual-number-btn" type="button" class="btn-blue py-3 px-5 text-sm sm:text-base cursor-pointer shrink-0">Registra Numero</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+            <button id="repeat-single-number-btn" type="button" class="btn-soft py-2.5 px-3 text-xs sm:text-sm cursor-pointer">Ripeti numero</button>
+            <button id="repeat-all-numbers-btn" type="button" class="btn-soft py-2.5 px-3 text-xs sm:text-sm cursor-pointer">Ripeti numeri</button>
+          </div>
+
+          <button id="declare-win-btn" type="button" class="w-full py-3 px-4 rounded-xl font-black text-sm border-2 transition cursor-pointer category-pill-active">
+            <span id="declare-win-label">Ho fatto Ambo!</span>
+          </button>
+        </section>
+
+        <section id="categories-panel" class="light-card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base sm:text-lg font-black text-[#1f2937]">Categorie in Partita</h2>
+            <span id="active-category-tag" class="category-pill-active px-3 py-1 rounded-full text-xs font-extrabold">In corso: Ambo</span>
+          </div>
+          <div id="categories-progress-list" class="space-y-2.5"></div>
+        </section>
+
+        <section class="light-card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base sm:text-lg font-black text-[#1f2937]">Verifica Numeri Dichiarati</h2>
+            <button id="clear-verify-btn" type="button" class="btn-soft py-1.5 px-3 text-xs cursor-pointer">Svuota</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+            <div>
+              <label for="verify-category" class="block text-xs font-extrabold text-[#374151] mb-1">Categoria</label>
+              <select id="verify-category" class="w-full rounded-xl border-2 border-[#e6d6b8] bg-[#fffdf8] px-3 py-2 text-sm font-bold text-[#1f2937]">
+                <option value="ambo">Ambo (2 numeri)</option>
+                <option value="terna">Terna (3 numeri)</option>
+                <option value="quaterna">Quaterna (4 numeri)</option>
+                <option value="cinquina">Cinquina (5 numeri)</option>
+                <option value="tombola">Tombola (fino a 15 numeri)</option>
+              </select>
+            </div>
+            <div>
+              <label for="verify-winner-name" class="block text-xs font-extrabold text-[#374151] mb-1">Nome di chi dichiara</label>
+              <select id="verify-winner-name" class="w-full rounded-xl border-2 border-[#e6d6b8] bg-white px-3 py-2 text-sm font-bold text-[#1f2937]">
+                <option value="">Seleziona giocatore...</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="verify-numbers-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-3"></div>
+          <button id="check-numbers-btn" type="button" class="btn-green w-full py-3 px-4 text-sm cursor-pointer mb-3">Controlla Numeri</button>
+          <div id="verify-result-box" class="hidden rounded-2xl p-3.5 border-2 text-sm font-bold leading-relaxed"></div>
+        </section>
+      </div>
+
+      <div class="lg:col-span-7 space-y-5">
+        <section id="board-section" class="light-card p-4 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-[#1f2937]">Tabellone 1 - 90</h2>
+              <p class="text-xs text-[#64748b] mt-0.5">Verde: ultimo numero · Rosso: gia usciti</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <button id="toggle-tv-mode-btn" type="button" class="btn-blue py-1.5 px-3 text-xs cursor-pointer">Modalita TV</button>
+              <span class="px-2.5 py-1 rounded-full bg-[#16a34a] text-white border border-[#14532d]">Ultimo</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#dc2626] text-white border border-[#991b1b]">Usciti</span>
+            </div>
+          </div>
+
+          <div id="board-1-90" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <section class="light-card p-4 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-[#1f2937]">Ricerca Vincitori &amp; Collage</h2>
+              <p class="text-xs text-[#5b6472] mt-0.5">Cerca per anno o per vincitore riconoscendo automaticamente nomi simili.</p>
+            </div>
+            <button id="reset-search-filters-btn" type="button" class="btn-soft py-1.5 px-3 text-xs cursor-pointer self-start sm:self-auto">Mostra tutto</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="search-winner-input" class="block text-xs font-extrabold text-[#374151] mb-1">Cerca vincitore</label>
+              <input id="search-winner-input" type="text" placeholder="Scrivi un nome..." class="w-full rounded-xl border-2 border-[#e6d6b8] bg-[#fffdf8] px-3 py-2 text-sm font-semibold text-[#1f2937]" />
+            </div>
+            <div>
+              <label for="search-year-select" class="block text-xs font-extrabold text-[#374151] mb-1">Filtra per anno</label>
+              <select id="search-year-select" class="w-full rounded-xl border-2 border-[#e6d6b8] bg-[#fffdf8] px-3 py-2 text-sm font-bold text-[#1f2937]">
+                <option value="all">Tutti gli anni</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="light-card p-4 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg sm:text-xl font-black text-[#1f2937]">Vincitori Registrati</h2>
+            <div class="flex items-center gap-2">
+              <button id="export-pdf-winners-btn" type="button" class="btn-soft py-1.5 px-3 text-xs cursor-pointer">Esporta PDF</button>
+              <span id="winners-count-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#eefaf3] text-[#15643b] border border-[#b9e6cb]">0 vincite</span>
+            </div>
+          </div>
+          <div id="winners-list" class="space-y-2.5"></div>
+        </section>
+
+        <section id="memory-album-section" class="light-card p-4 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-[#1f2937]">Album Ricordo Natalizio</h2>
+              <p class="text-xs sm:text-sm text-[#5b6472] mt-0.5">Carica o scatta foto quando vuoi per creare il collage annuale.</p>
+            </div>
+            <span id="album-count-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#fff3d6] text-[#8d5a06] border border-[#f2d492] self-start sm:self-auto">0 foto ricordo</span>
+          </div>
+          <div class="light-subcard p-4 mb-4 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="album-photo-input" class="block text-xs font-extrabold text-[#374151] mb-1">Seleziona foto ricordo</label>
+                <input id="album-photo-input" type="file" accept="image/*" multiple class="w-full rounded-xl border-2 border-[#e6d6b8] bg-white px-3 py-2 text-xs font-bold text-[#1f2937]" />
+              </div>
+              <div>
+                <label for="album-winners-caption" class="block text-xs font-extrabold text-[#374151] mb-1">Chi ha vinto?</label>
+                <input id="album-winners-caption" type="text" placeholder="Vincitori della tombolata" class="w-full rounded-xl border-2 border-[#e6d6b8] bg-white px-3 py-2 text-sm font-semibold text-[#1f2937]" />
+              </div>
+            </div>
+            <div>
+              <label for="album-match-story" class="block text-xs font-extrabold text-[#374151] mb-1">Com'e andata la partita?</label>
+              <input id="album-match-story" type="text" placeholder="Racconta com'e andata la serata..." class="w-full rounded-xl border-2 border-[#e6d6b8] bg-white px-3 py-2 text-sm font-semibold text-[#1f2937]" />
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button id="add-album-photo-btn" type="button" class="btn-green py-2.5 px-4 text-xs sm:text-sm cursor-pointer flex-1">Aggiungi al Collage</button>
+              <button id="save-archive-btn" type="button" class="btn-soft py-2.5 px-4 text-xs sm:text-sm cursor-pointer">Salva archivio</button>
+              <button id="clear-album-fields-btn" type="button" class="btn-soft py-2.5 px-4 text-xs sm:text-sm cursor-pointer">Pulisci campi</button>
+            </div>
+          </div>
+          <div id="album-collage-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const ITALIAN_NUMBER_WORDS = {
+      1: "uno", 2: "due", 3: "tre", 4: "quattro", 5: "cinque", 6: "sei", 7: "sette", 8: "otto", 9: "nove", 10: "dieci",
+      11: "undici", 12: "dodici", 13: "tredici", 14: "quattordici", 15: "quindici", 16: "sedici", 17: "diciassette", 18: "diciotto", 19: "diciannove", 20: "venti",
+      21: "ventuno", 22: "ventidue", 23: "ventitre", 24: "ventiquattro", 25: "venticinque", 26: "ventisei", 27: "ventisette", 28: "ventotto", 29: "ventinove", 30: "trenta",
+      31: "trentuno", 32: "trentadue", 33: "trentatre", 34: "trentaquattro", 35: "trentacinque", 36: "trentasei", 37: "trentasette", 38: "trentotto", 39: "trentanove", 40: "quaranta",
+      41: "quarantuno", 42: "quarantadue", 43: "quarantatre", 44: "quarantaquattro", 45: "quarantacinque", 46: "quarantasei", 47: "quarantasette", 48: "quarantotto", 49: "quarantanove", 50: "cinquanta",
+      51: "cinquantuno", 52: "cinquantadue", 53: "cinquantatre", 54: "cinquantaquattro", 55: "cinquantacinque", 56: "cinquantasei", 57: "cinquantasette", 58: "cinquantotto", 59: "cinquantanove", 60: "sessanta",
+      61: "sessantuno", 62: "sessantadue", 63: "sessantatre", 64: "sessantaquattro", 65: "sessantacinque", 66: "sessantasei", 67: "sessantasette", 68: "sessantotto", 69: "sessantanove", 70: "settanta",
+      71: "settantuno", 72: "settantadue", 73: "settantatre", 74: "settantaquattro", 75: "settantacinque", 76: "settantasei", 77: "settantasette", 78: "settantotto", 79: "settantanove", 80: "ottanta",
+      81: "ottantuno", 82: "ottantadue", 83: "ottantatre", 84: "ottantaquattro", 85: "ottantacinque", 86: "ottantasei", 87: "ottantasette", 88: "ottantotto", 89: "ottantanove", 90: "novanta"
+    };
+
+    const SPANISH_NUMBER_WORDS = {
+      1: "uno", 2: "dos", 3: "tres", 4: "cuatro", 5: "cinco", 6: "seis", 7: "siete", 8: "ocho", 9: "nueve", 10: "diez",
+      11: "once", 12: "doce", 13: "trece", 14: "catorce", 15: "quince", 16: "dieciseis", 17: "diecisiete", 18: "dieciocho", 19: "diecinueve", 20: "veinte",
+      21: "veintiuno", 22: "veintidos", 23: "veintitres", 24: "veinticuatro", 25: "veinticinco", 26: "veintiseis", 27: "veintisiete", 28: "veintiocho", 29: "veintinueve", 30: "treinta",
+      31: "treinta y uno", 32: "treinta y dos", 33: "treinta y tres", 34: "treinta y cuatro", 35: "treinta y cinco", 36: "treinta y seis", 37: "treinta y siete", 38: "treinta y ocho", 39: "treinta y nueve", 40: "cuarenta",
+      41: "cuarenta y uno", 42: "cuarenta y dos", 43: "cuarenta y tres", 44: "cuarenta y cuatro", 45: "cuarenta y cinco", 46: "cuarenta y seis", 47: "cuarenta y siete", 48: "cuarenta y ocho", 49: "cuarenta y nueve", 50: "cincuenta",
+      51: "cincuenta y uno", 52: "cincuenta y dos", 53: "cincuenta y tres", 54: "cincuenta y cuatro", 55: "cincuenta y cinco", 56: "cincuenta y seis", 57: "cincuenta y siete", 58: "cincuenta y ocho", 59: "cincuenta y nueve", 60: "sesenta",
+      61: "sesenta y uno", 62: "sesenta y dos", 63: "sesenta y tres", 64: "sesenta y cuatro", 65: "sesenta y cinco", 66: "sesenta y seis", 67: "sesenta y siete", 68: "sesenta y ocho", 69: "sesenta y nueve", 70: "setenta",
+      71: "setenta y uno", 72: "setenta y dos", 73: "setenta y tres", 74: "setenta y cuatro", 75: "setenta y cinco", 76: "setenta y seis", 77: "setenta y siete", 78: "setenta y ocho", 79: "setenta y nueve", 80: "ochenta",
+      81: "ochenta y uno", 82: "ochenta y dos", 83: "ochenta y tres", 84: "ochenta y cuatro", 85: "ochenta y cinco", 86: "ochenta y seis", 87: "ochenta y siete", 88: "ochenta y ocho", 89: "ochenta y nueve", 90: "noventa"
+    };
+
+    const SMORFIA_NAPOLETANA = {
+      1: "L'Italia", 2: "'A piccerella", 3: "'A jatta", 4: "'O puorco", 5: "'A mano 'ncoppa", 6: "Chella ca guarda 'nterra", 7: "'O vasetto", 8: "'A Madonna", 9: "'A figliata", 10: "'E fasule",
+      11: "'E surice", 12: "'E surdate", 13: "Sant'Antonio", 14: "'Mbriaco", 15: "'O guaglione", 16: "'O culo", 17: "'A disgrazia", 18: "'O sangue", 19: "'A resata", 20: "'A festa",
+      21: "'A femmena annuda", 22: "'O pazzo", 23: "'O scemo", 24: "'E guardie", 25: "Natale", 26: "Nanninella", 27: "'O cantaro", 28: "'E zizze", 29: "'O pate d'e criature", 30: "'E palle d'o tenente",
+      31: "'O padrone 'e casa", 32: "'O capitone", 33: "L'anne 'e Cristo", 34: "'A capa", 35: "L'auciello", 36: "'E castagnelle", 37: "'O monaco", 38: "'E mazzate", 39: "'A funa 'nganna", 40: "'A paposcia",
+      41: "'O curtiello", 42: "'O cafe", 43: "Onna 'mpesa fà 'o curniciello", 44: "'E ccancelle", 45: "'O vino bbuono", 46: "'E denare", 47: "'O muorto", 48: "'O muorto che parla", 49: "'O piezzo 'e carne", 50: "'O ppane",
+      51: "'O ciardino", 52: "'A mamma", 53: "'O viecchio", 54: "'O cappiello", 55: "'A musica", 56: "'A caruta", 57: "'O scartellato", 58: "'O paccotto", 59: "'E pile", 60: "Se lamenta",
+      61: "'O cacciatore", 62: "'O muorto acciso", 63: "'A sposa", 64: "'A sciammeria", 65: "'O chianto", 66: "'E ddoie zetelle", 67: "'O totano dint'a chitarra", 68: "'A zuppa cotta", 69: "Sott'e 'ncoppa", 70: "'O palazzo",
+      71: "'Omm'e mmierda", 72: "'A maraviglia", 73: "'O spitale", 74: "'A grotta", 75: "Pulcinella", 76: "'A funtana", 77: "'E riavule", 78: "'A bella figliola", 79: "'O mariuolo", 80: "'A vocca",
+      81: "'E sciure", 82: "'A tavula 'mbandita", 83: "'O maltiempo", 84: "'A cchiesa", 85: "'Aneme d'o Priatorio", 86: "'A puteca", 87: "'E perucchie", 88: "'E ccasecavalle", 89: "'A vecchia", 90: "'A paura"
+    };
+
+    const XMAS_JOKES = [
+      "Babbo Natale ha gia controllato la lista: oggi niente carbone, solo cartelle fortunate!",
+      "Attenzione: se mangi un altro pandoro ora, la renna davanti fa gli straordinari!",
+      "L'albero di Natale ha chiesto di non appenderci piu dolci: sta cedendo per eccesso di golosita!",
+      "Anche il pupazzo di neve ha messo il maglione natalizio... ma adesso sta sudando!",
+      "Se esce questo numero, la zia promette di non fare domande sui fidanzati fino a Capodanno!",
+      "Babbo Natale ha perso il GPS nella nebbia, ma ha trovato il caminetto giusto!",
+      "Il presepe ha fatto sciopero: vogliono tutti il posto in prima fila vicino al torrone!",
+      "Chi fa tombola oggi paga il giro di auguri con un sorriso extra-large!"
+    ];
+
+    const CATEGORIES = [
+      { key: "ambo", label: "Ambo", playingPhrase: "l'ambo", maxNums: 2, themeClass: "cat-theme-ambo" },
+      { key: "terna", label: "Terna", playingPhrase: "la terna", maxNums: 3, themeClass: "cat-theme-terna" },
+      { key: "quaterna", label: "Quaterna", playingPhrase: "la quaterna", maxNums: 4, themeClass: "cat-theme-quaterna" },
+      { key: "cinquina", label: "Cinquina", playingPhrase: "la cinquina", maxNums: 5, themeClass: "cat-theme-cinquina" },
+      { key: "tombola", label: "Tombola", playingPhrase: "la tombola", maxNums: 15, themeClass: "cat-theme-tombola" }
+    ];
+
+    const CHRISTMAS_SONGS = [
+      { title: "Jingle Bells (Americana)", tempo: 114 },
+      { title: "Campana sobre Campana (Spagnola)", tempo: 108 },
+      { title: "Cholito Jesus (Peruviana)", tempo: 98 }
+    ];
+
+    const WORLD_CHRISTMAS_SPECIALS = [
+      {
+        title: "Nochebuena Peruviana · Panettone & Arroz con Leche",
+        place: "Peru · Lima e Ande",
+        menuDesc: "Panettone soffice condiviso a mezzanotte con cioccolata calda densa e riso al latte, cannella e chiodi di garofano.",
+        traditionDesc: "Le famiglie si riuniscono attorno al presepe per scambiarsi gli auguri tra canti natalizi e brindisi.",
+        greeting: "Augurio dal Peru: Feliz Navidad y Prospero Ano Nuevo!"
+      },
+      {
+        title: "Navidad Spagnola · Roscon de Reyes & Turron",
+        place: "Spagna · Madrid e Andalusia",
+        menuDesc: "Dolce a ciambella profumato d'arancia con frutta candita e fette di turron alle mandorle e miele.",
+        traditionDesc: "Il dolce nasconde una sorpresa e una fava portafortuna tra risate e brindisi in famiglia.",
+        greeting: "Augurio dalla Spagna: Feliz Navidad!"
+      },
+      {
+        title: "Festa di Natale Italiana · Pandoro, Torrone & Tombola",
+        place: "Italia · Tradizione delle Feste",
+        menuDesc: "Fette di pandoro e panettone con zucchero a velo, torrone croccante, mandarini e frutta secca.",
+        traditionDesc: "La tombola riunisce generazioni intorno al tabellone tra smorfia napoletana, battute e piccoli premi.",
+        greeting: "Augurio dall'Italia: Buon Natale e buone feste a tutti!"
+      }
+    ];
+
+    let pendingWorldModalState = { open: false, completedCatLabel: "", nextCatLabel: "", specialIndex: 0 };
+
+    const state = {
+      gameMode: "digitale",
+      quantities: { ambo: 1, terna: 1, quaterna: 1, cinquina: 1, tombola: 1 },
+      wonCounts: { ambo: 0, terna: 0, quaterna: 0, cinquina: 0, tombola: 0 },
+      activeCategoryIndex: 0,
+      voiceGender: "donna",
+      drawnNumbers: [],
+      lastDrawnNumber: null,
+      winners: [],
+      albumMemories: [],
+      roomCode: "NATALE-" + Math.floor(10 + Math.random() * 89),
+      focusedPlayerCartella: "all",
+      players: [
+        { name: "", cartella: "", type: "fisica", cardNumbers: null, luckyNumber: null }
+      ],
+      musicEnabled: true,
+      songIndex: 0,
+      isSpeaking: false
+    };
+
+    const PUBLIC_APP_URL = "https://tostomagiusto86.github.io/Tombola-natale/";
+
+    function showToast(message) {
+      const banner = document.getElementById("toast-banner");
+      if (!banner) return;
+      banner.textContent = message;
+      banner.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => banner.classList.remove("show"), 2800);
+    }
+
+    function speakOnlyNumbersBilingual(numbersList) {
+      const nums = Array.isArray(numbersList) ? numbersList : [numbersList];
+      const validNums = nums.filter((n) => typeof n === "number" && !Number.isNaN(n));
+      if (!validNums.length) return;
+      const itText = validNums.map((n) => ITALIAN_NUMBER_WORDS[n] || String(n)).join(", ");
+      const esText = validNums.map((n) => SPANISH_NUMBER_WORDS[n] || String(n)).join(", ");
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
+      try {
+        window.speechSynthesis.cancel();
+        const pitchVal = state.voiceGender === "uomo" ? 0.85 : 1.15;
+        const utterIt = new SpeechSynthesisUtterance(itText);
+        utterIt.lang = "it-IT";
+        utterIt.rate = 0.86;
+        utterIt.pitch = pitchVal;
+        const utterEs = new SpeechSynthesisUtterance(esText);
+        utterEs.lang = "es-ES";
+        utterEs.rate = 0.86;
+        utterEs.pitch = pitchVal;
+        utterIt.onend = () => { try { window.speechSynthesis.speak(utterEs); } catch (e) {} };
+        window.speechSynthesis.speak(utterIt);
+      } catch (e) {}
+    }
+
+    function renderBoard() {
+      const board = document.getElementById("board-1-90");
+      if (!board) return;
+      board.innerHTML = "";
+      for (let block = 0; block < 6; block++) {
+        const box = document.createElement("div");
+        box.className = "cartella-box";
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-5 gap-1.5";
+        for (let n = block * 15 + 1; n <= block * 15 + 15; n++) {
+          const cell = document.createElement("div");
+          cell.className = "number-cell";
+          cell.setAttribute("data-board-num", String(n));
+          cell.textContent = String(n);
+          if (state.drawnNumbers.includes(n)) cell.classList.add("is-drawn");
+          if (state.lastDrawnNumber === n) cell.classList.add("is-latest");
+          grid.appendChild(cell);
+        }
+        box.appendChild(grid);
+        board.appendChild(box);
+      }
+      syncTvHud();
+    }
+
+    function triggerZoom(num) {
+      const circle = document.getElementById("last-number-circle");
+      if (circle) {
+        circle.classList.remove("is-zooming-drawn");
+        void circle.offsetWidth;
+        circle.classList.add("is-zooming-drawn");
+        setTimeout(() => circle.classList.remove("is-zooming-drawn"), 2450);
+      }
+      const cell = document.querySelector(`[data-board-num="${num}"]`);
+      if (cell) {
+        cell.classList.remove("is-zooming-drawn");
+        void cell.offsetWidth;
+        cell.classList.add("is-zooming-drawn");
+        setTimeout(() => cell.classList.remove("is-zooming-drawn"), 2450);
+      }
+    }
+
+    function generateClassicTombolaCard(guaranteedNum = null) {
+      const cols = Array.from({ length: 9 }, (_, c) => {
+        const min = c === 0 ? 1 : c * 10;
+        const max = c === 8 ? 90 : c * 10 + 9;
+        const pool = [];
+        for (let n = min; n <= max; n++) pool.push(n);
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        return pool.slice(0, 3).sort((a, b) => a - b);
+      });
+      const grid = Array.from({ length: 3 }, () => Array(9).fill(null));
+      const allCols = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      for (let r = 0; r < 3; r++) {
+        const shuffled = [...allCols].sort(() => Math.random() - 0.5).slice(0, 5).sort((a, b) => a - b);
+        shuffled.forEach((c) => { grid[r][c] = cols[c][r]; });
+      }
+      if (typeof guaranteedNum === "number" && guaranteedNum >= 1 && guaranteedNum <= 90) {
+        const colIdx = guaranteedNum === 90 ? 8 : Math.floor(guaranteedNum / 10);
+        const present = grid.some((row) => row[colIdx] === guaranteedNum);
+        if (!present) {
+          const targetRow = Math.floor(Math.random() * 3);
+          grid[targetRow][colIdx] = guaranteedNum;
+        }
+      }
+      return grid;
+    }
+
+    function getPlayerShareUrl(player) {
+      const name = String(player?.name || "Giocatore").trim();
+      const cartId = String(player?.cartella || "QR-1").trim();
+      const room = String(state.roomCode || "NATALE-26").trim();
+      const rowsCompact = (Array.isArray(player?.cardNumbers) ? player.cardNumbers : [])
+        .map((row) => (Array.isArray(row) ? row.map((n) => (typeof n === "number" ? n : "")).join(",") : ""))
+        .join(";");
+      const params = new URLSearchParams({
+        room,
+        player: cartId,
+        name,
+        card: rowsCompact
+      });
+      return `${PUBLIC_APP_URL}?${params.toString()}`;
+    }
+
+    function getRoomOfflineSummary() {
+      const room = String(state.roomCode || "NATALE-26").trim();
+      return `${PUBLIC_APP_URL}?room=${encodeURIComponent(room)}`;
+    }
+
+    function renderInteractivePlayerQrView(room, cartId, name, cardStr) {
+      const setupScreen = document.getElementById("setup-screen");
+      const gameScreen = document.getElementById("game-screen");
+      const qrView = document.getElementById("player-qr-view");
+      if (!qrView) return false;
+
+      const rows = String(cardStr || "").split(";").map((r) =>
+        r.split(",").map((val) => {
+          const n = parseInt(val, 10);
+          return Number.isNaN(n) ? null : n;
+        })
+      );
+      if (rows.length !== 3) return false;
+
+      const storageKey = `tombola_qr_marks_${room}_${cartId}`;
+      let markedSet = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        if (Array.isArray(saved)) markedSet = new Set(saved);
+      } catch (e) {}
+
+      const saveMarks = () => {
+        try { localStorage.setItem(storageKey, JSON.stringify(Array.from(markedSet))); } catch (e) {}
+      };
+
+      const updateCount = () => {
+        const countEl = document.getElementById("pqv-marked-count");
+        if (countEl) countEl.textContent = `Segnati: ${markedSet.size} / 15`;
+      };
+
+      document.getElementById("pqv-room-badge").textContent = `Stanza: ${room}`;
+      document.getElementById("pqv-player-name").textContent = name || "Giocatore";
+      document.getElementById("pqv-cartella-id").textContent = cartId || "QR-1";
+
+      const grid = document.getElementById("pqv-card-grid");
+      if (grid) {
+        grid.innerHTML = "";
+        rows.forEach((row) => {
+          row.forEach((num) => {
+            if (num === null) {
+              const empty = document.createElement("div");
+              empty.className = "h-11 sm:h-14 rounded-lg bg-[#f5ebd6]/50 border border-[#efe3cc]";
+              grid.appendChild(empty);
+              return;
+            }
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = String(num);
+            const applyStyle = () => {
+              const active = markedSet.has(num);
+              btn.className = active
+                ? "h-11 sm:h-14 rounded-lg border-2 font-black text-sm sm:text-lg bg-[#dc2626] text-white border-[#991b1b] shadow-sm cursor-pointer transition"
+                : "h-11 sm:h-14 rounded-lg border-2 font-black text-sm sm:text-lg bg-white text-[#1f2937] border-[#d9c7a3] cursor-pointer transition";
+            };
+            applyStyle();
+            btn.addEventListener("click", () => {
+              if (markedSet.has(num)) markedSet.delete(num);
+              else markedSet.add(num);
+              saveMarks();
+              applyStyle();
+              updateCount();
+            });
+            grid.appendChild(btn);
+          });
+        });
+      }
+
+      updateCount();
+      document.getElementById("pqv-reset-marks-btn")?.addEventListener("click", () => {
+        markedSet.clear();
+        saveMarks();
+        renderInteractivePlayerQrView(room, cartId, name, cardStr);
+      });
+      document.getElementById("pqv-open-host-btn")?.addEventListener("click", () => {
+        window.location.href = PUBLIC_APP_URL;
+      });
+
+      setupScreen?.classList.add("hidden");
+      gameScreen?.classList.add("hidden");
+      qrView.classList.remove("hidden");
+      return true;
+    }
+
+    function applyUrlPlayerFocus() {
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        const roomParam = (params.get("room") || "").trim();
+        const playerParam = (params.get("player") || "").trim();
+        const nameParam = (params.get("name") || "").trim();
+        const cardParam = (params.get("card") || "").trim();
+        if (roomParam) state.roomCode = roomParam;
+        if (playerParam) state.focusedPlayerCartella = playerParam;
+        if (cardParam && playerParam) {
+          renderInteractivePlayerQrView(roomParam || state.roomCode, playerParam, nameParam, cardParam);
+        }
+      } catch (e) {}
+    }
+
+    function renderDigitalCardsGallery() {
+      const gallery = document.getElementById("digital-cards-gallery");
+      const codeEl = document.getElementById("qr-room-code");
+      const qrImg = document.getElementById("qr-code-image");
+      const filterSelect = document.getElementById("qr-player-filter-select");
+      const clearFocusBtn = document.getElementById("clear-player-focus-btn");
+      if (codeEl) codeEl.textContent = state.roomCode;
+      if (!gallery) return;
+
+      const digitalEntries = (state.players || [])
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => p.type === "digitale" && String(p.name || "").trim());
+
+      if (!digitalEntries.length) {
+        if (qrImg) qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent("TOMBOLA-" + state.roomCode)}`;
+        gallery.innerHTML = `<div class="light-subcard p-4 text-center text-xs sm:text-sm text-[#64748b]">Nessun giocatore con cartella digitale.</div>`;
+        return;
+      }
+
+      const activeFocus = state.focusedPlayerCartella || "all";
+      if (filterSelect) {
+        filterSelect.innerHTML = `<option value="all">Mostra tutte le cartelle (TV)</option>` +
+          digitalEntries.map(({ p }) => `<option value="${String(p.cartella || "")}">${p.name} (${p.cartella})</option>`).join("");
+        filterSelect.value = digitalEntries.some(({ p }) => p.cartella === activeFocus) ? activeFocus : "all";
+      }
+
+      const visibleEntries = activeFocus !== "all" ? digitalEntries.filter(({ p }) => p.cartella === activeFocus) : digitalEntries;
+      const primaryPlayer = visibleEntries[0]?.p || digitalEntries[0]?.p;
+      const qrPayload = activeFocus !== "all" && primaryPlayer
+        ? getPlayerShareUrl(primaryPlayer)
+        : getRoomOfflineSummary();
+      if (qrImg) qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(qrPayload)}`;
+      if (clearFocusBtn) clearFocusBtn.classList.toggle("hidden", activeFocus === "all");
+
+      const gameStarted = state.drawnNumbers.length > 0;
+      gallery.innerHTML = visibleEntries.map(({ p, idx }) => {
+        if (!Array.isArray(p.cardNumbers)) p.cardNumbers = generateClassicTombolaCard(p.luckyNumber || null);
+        const playerQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(getPlayerShareUrl(p))}`;
+        const rowsHtml = p.cardNumbers.map((row) =>
+          row.map((num) => {
+            if (num === null) return `<div class="h-9 rounded-lg bg-[#f5ebd6]/50 border border-[#efe3cc]"></div>`;
+            const isDrawn = state.drawnNumbers.includes(num);
+            const isLatest = state.lastDrawnNumber === num;
+            const isLucky = p.luckyNumber === num;
+            const cls = isLatest ? "bg-[#16a34a] text-white border-[#14532d]"
+              : isDrawn ? "bg-[#dc2626] text-white border-[#991b1b]"
+              : isLucky ? "bg-[#fff3d6] text-[#8d5a06] border-[#d99b1e] ring-2 ring-[#f2d492]"
+              : "bg-white text-[#1f2937] border-[#d9c7a3]";
+            return `<div class="h-9 rounded-lg border flex items-center justify-center font-black text-xs sm:text-sm ${cls}">${num}</div>`;
+          }).join("")
+        ).join("");
+
+        const controlsHtml = gameStarted
+          ? `<div class="mt-2.5 text-[11px] font-bold text-[#64748b]">Partita iniziata: le cartelle sono bloccate.</div>`
+          : `
+            <div class="mt-2.5 pt-2.5 border-t border-[#efe3cc] flex flex-wrap items-center gap-2">
+              <button type="button" data-reroll-card-idx="${idx}" class="btn-soft py-1.5 px-3 text-xs cursor-pointer">Cambia cartella</button>
+              <div class="flex items-center gap-1.5">
+                <input type="number" min="1" max="90" data-lucky-input-idx="${idx}" value="${p.luckyNumber || ""}" placeholder="N° fortunato"
+                  class="w-24 rounded-lg border border-[#d9c7a3] bg-white px-2 py-1 text-xs font-extrabold text-[#1f2937] text-center" />
+                <button type="button" data-apply-lucky-idx="${idx}" class="btn-blue py-1.5 px-2.5 text-xs cursor-pointer">Includi</button>
+              </div>
+            </div>
+          `;
+
+        return `
+          <div class="cartella-box">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="font-black text-sm text-[#1f2937]">${p.name} · <span class="text-[#1d63b8]">Cartella ${p.cartella}</span></div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-focus-player-cart="${p.cartella}" class="btn-soft py-1 px-2.5 text-[11px] cursor-pointer">
+                  ${activeFocus === p.cartella ? "Vista privata attiva" : "Solo mia cartella"}
+                </button>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#eff6ff] text-[#1e3a8a] border border-[#bfdbfe]">Digitale</span>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div class="grid grid-cols-9 gap-1 flex-1">${rowsHtml}</div>
+              <div class="flex sm:flex-col items-center justify-between sm:justify-center gap-1 bg-white p-2 rounded-xl border border-[#e5d5b5] shrink-0">
+                <img src="${playerQrUrl}" alt="QR ${p.name}" class="w-16 h-16 rounded-lg"
+                  onerror="this.onerror=null;this.src='https://placehold.co/96x96/fffaf0/1e3a8a?text=QR';" />
+                <span class="text-[10px] font-extrabold text-[#5b6472]">QR ${p.cartella}</span>
+              </div>
+            </div>
+            ${controlsHtml}
+          </div>
+        `;
+      }).join("");
+
+      gallery.querySelectorAll("[data-focus-player-cart]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cartId = btn.getAttribute("data-focus-player-cart") || "all";
+          state.focusedPlayerCartella = state.focusedPlayerCartella === cartId ? "all" : cartId;
+          renderDigitalCardsGallery();
+        });
+      });
+
+      gallery.querySelectorAll("[data-reroll-card-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-reroll-card-idx") || "0", 10);
+          if (!state.players[idx]) return;
+          state.players[idx].luckyNumber = null;
+          state.players[idx].cardNumbers = generateClassicTombolaCard();
+          renderDigitalCardsGallery();
+          persistArchiveToStorage(false);
+          showToast(`Nuova cartella casuale assegnata a ${state.players[idx].name}!`);
+        });
+      });
+
+      gallery.querySelectorAll("[data-apply-lucky-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-apply-lucky-idx") || "0", 10);
+          const inp = gallery.querySelector(`[data-lucky-input-idx="${idx}"]`);
+          const val = parseInt((inp?.value || "").trim(), 10);
+          if (Number.isNaN(val) || val < 1 || val > 90) {
+            showToast("Inserisci un numero fortunato valido tra 1 e 90.");
+            inp?.focus();
+            return;
+          }
+          if (!state.players[idx]) return;
+          state.players[idx].luckyNumber = val;
+          state.players[idx].cardNumbers = generateClassicTombolaCard(val);
+          renderDigitalCardsGallery();
+          persistArchiveToStorage(false);
+          showToast(`Cartella creata per ${state.players[idx].name} con il numero fortunato ${val}!`);
+        });
+      });
+    }
+
+    function renderSetupPlayers() {
+      const container = document.getElementById("setup-players-list");
+      const pill = document.getElementById("players-count-pill");
+      if (!Array.isArray(state.players) || !state.players.length) {
+        state.players = [{ name: "", cartella: "", type: "fisica", cardNumbers: null, luckyNumber: null }];
+      }
+      if (pill) {
+        const n = state.players.length;
+        pill.textContent = `${n} ${n === 1 ? "giocatore" : "giocatori"}`;
+      }
+      if (!container) return;
+
+      let qrIndex = 0;
+      container.innerHTML = state.players.map((p, idx) => {
+        const isDigital = p.type === "digitale";
+        if (isDigital) {
+          qrIndex += 1;
+          if (!p.cartella || !String(p.cartella).startsWith("QR-")) p.cartella = `QR-${qrIndex}`;
+        }
+        const canRemove = state.players.length > 1;
+        return `
+          <div class="light-subcard p-3 space-y-2">
+            <input type="text" data-player-name-idx="${idx}" value="${String(p.name || "").replace(/"/g, "&quot;")}"
+              placeholder="Nome giocatore"
+              class="w-full rounded-xl border-2 border-[#e5d5b5] bg-white px-3 py-2 text-sm font-bold text-[#1f2937]" />
+            ${isDigital
+              ? `<div class="w-full rounded-xl border-2 border-[#bfdbfe] bg-[#eff6ff] px-3 py-2 text-sm font-black text-[#1e3a8a] text-center">QR Auto (${p.cartella})</div>`
+              : `<input type="text" data-player-cartella-idx="${idx}" value="${String(p.cartella || "").replace(/"/g, "&quot;")}"
+                   placeholder="N° cartella *"
+                   class="w-full rounded-xl border-2 border-[#e5d5b5] bg-white px-3 py-2 text-sm font-bold text-[#1f2937]" />`
+            }
+            <select data-player-type-idx="${idx}" class="w-full rounded-xl border-2 border-[#e5d5b5] bg-white px-3 py-2 text-sm font-bold text-[#1f2937]">
+              <option value="fisica" ${!isDigital ? "selected" : ""}>Cartella Fisica</option>
+              <option value="digitale" ${isDigital ? "selected" : ""}>Digitale (QR)</option>
+            </select>
+            <button type="button" data-remove-player-idx="${idx}" ${canRemove ? "" : "disabled"} class="btn-soft w-full py-2 px-3 text-xs cursor-pointer">Rimuovi</button>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-player-name-idx]").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const i = parseInt(e.target.getAttribute("data-player-name-idx") || "0", 10);
+          if (state.players[i]) state.players[i].name = e.target.value;
+        });
+      });
+
+      container.querySelectorAll("[data-player-cartella-idx]").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const i = parseInt(e.target.getAttribute("data-player-cartella-idx") || "0", 10);
+          if (state.players[i]) {
+            state.players[i].cartella = e.target.value;
+            e.target.classList.remove("border-red-500");
+          }
+        });
+      });
+
+      container.querySelectorAll("[data-player-type-idx]").forEach((sel) => {
+        sel.addEventListener("change", (e) => {
+          const i = parseInt(e.target.getAttribute("data-player-type-idx") || "0", 10);
+          if (!state.players[i]) return;
+          const newType = e.target.value === "digitale" ? "digitale" : "fisica";
+          state.players[i].type = newType;
+          if (newType === "digitale" && !Array.isArray(state.players[i].cardNumbers)) {
+            state.players[i].cardNumbers = generateClassicTombolaCard(state.players[i].luckyNumber || null);
+          } else if (newType === "fisica" && String(state.players[i].cartella || "").startsWith("QR-")) {
+            state.players[i].cartella = "";
+          }
+          renderSetupPlayers();
+        });
+      });
+
+      container.querySelectorAll("[data-remove-player-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.players.length <= 1) return;
+          const i = parseInt(btn.getAttribute("data-remove-player-idx") || "0", 10);
+          state.players.splice(i, 1);
+          renderSetupPlayers();
+        });
+      });
+    }
+
+    function savePlayerNamesAndValidate() {
+      const container = document.getElementById("setup-players-list");
+      let qrCounter = 0;
+      let missingPhysicalCartellaIdx = -1;
+
+      state.players = state.players.map((p, idx) => {
+        const nameEl = container?.querySelector(`[data-player-name-idx="${idx}"]`);
+        const cartEl = container?.querySelector(`[data-player-cartella-idx="${idx}"]`);
+        const typeEl = container?.querySelector(`[data-player-type-idx="${idx}"]`);
+        const name = (nameEl ? nameEl.value : p.name || "").trim();
+        const type = (typeEl ? typeEl.value : p.type || "fisica") === "digitale" ? "digitale" : "fisica";
+        let cartella = (cartEl ? cartEl.value : p.cartella || "").trim();
+
+        if (type === "digitale") {
+          qrCounter += 1;
+          cartella = `QR-${qrCounter}`;
+          const cardNumbers = Array.isArray(p.cardNumbers) ? p.cardNumbers : generateClassicTombolaCard(p.luckyNumber || null);
+          return { ...p, name, type, cartella, cardNumbers };
+        }
+        if (name && !cartella && missingPhysicalCartellaIdx === -1) {
+          missingPhysicalCartellaIdx = idx;
+          cartEl?.classList.add("border-red-500");
+        }
+        return { ...p, name, type, cartella };
+      });
+
+      if (missingPhysicalCartellaIdx !== -1) {
+        showToast("Per Cartella Fisica il N° cartella è obbligatorio!");
+        container?.querySelector(`[data-player-cartella-idx="${missingPhysicalCartellaIdx}"]`)?.focus();
+        return false;
+      }
+      persistArchiveToStorage(false);
+      return true;
+    }
+
+    function syncTvHud() {
+      const activeCat = getActiveCategory();
+      const drawnCount = state.drawnNumbers.length;
+      const remainingCount = Math.max(0, 90 - drawnCount);
+      const tvLast = document.getElementById("tv-last-number");
+      const tvCat = document.getElementById("tv-category-label");
+      const tvSmorfia = document.getElementById("tv-smorfia-summary");
+      const tvDrawBtn = document.getElementById("tv-draw-number-btn");
+      const tvIconBadge = document.getElementById("tv-category-icon-badge");
+      const tvRemPill = document.getElementById("tv-category-remaining-pill");
+      const categoryIcons = { ambo: "🎲", terna: "🎯", quaterna: "⭐", cinquina: "🎄", tombola: "🏆" };
+      const icon = categoryIcons[activeCat.key] || "🎲";
+      const won = state.wonCounts[activeCat.key] || 0;
+      const total = state.quantities[activeCat.key] || 1;
+
+      if (tvIconBadge) {
+        tvIconBadge.className = `category-pill-active px-3 py-1.5 rounded-full text-xs sm:text-sm font-black ${activeCat.themeClass}`;
+        tvIconBadge.textContent = `${icon} ${activeCat.label}`;
+      }
+      if (tvRemPill) tvRemPill.textContent = `${won}/${total} assegnati`;
+      if (tvLast) tvLast.textContent = state.lastDrawnNumber !== null ? String(state.lastDrawnNumber) : "--";
+      if (tvCat) tvCat.textContent = `Giochiamo per: ${activeCat.playingPhrase}`;
+      if (tvSmorfia) {
+        tvSmorfia.textContent = state.lastDrawnNumber !== null
+          ? `Smorfia: "${SMORFIA_NAPOLETANA[state.lastDrawnNumber] || ""}"`
+          : "In attesa del primo numero...";
+      }
+      if (tvDrawBtn) {
+        tvDrawBtn.classList.toggle("hidden", state.gameMode !== "digitale");
+        tvDrawBtn.disabled = remainingCount === 0;
+      }
+      const tvManualBox = document.getElementById("tv-manual-controls");
+      if (tvManualBox) tvManualBox.classList.toggle("hidden", state.gameMode !== "manuale");
+    }
+
+    function openTvVerifyPopup() {
+      const modal = document.getElementById("tv-verify-popup-modal");
+      if (!modal) return;
+      const activeCat = getActiveCategory();
+      const catSelect = document.getElementById("tv-popup-category-select");
+      const winnerSelect = document.getElementById("tv-popup-winner-select");
+      const badge = document.getElementById("tv-popup-category-badge");
+      const resultBox = document.getElementById("tv-popup-result-box");
+      if (catSelect) catSelect.value = activeCat.key;
+      if (badge) {
+        badge.className = `category-pill-active px-3 py-1 rounded-full text-xs font-extrabold ${activeCat.themeClass}`;
+        badge.textContent = `Categoria: ${activeCat.label}`;
+      }
+      if (winnerSelect) {
+        const players = (state.players || []).filter((p) => String(p?.name || "").trim());
+        winnerSelect.innerHTML = `<option value="">Seleziona giocatore...</option>` + players.map((p) => {
+          const name = String(p.name).trim();
+          const cart = String(p.cartella || "").trim();
+          return `<option value="${name.replace(/"/g, "&quot;")}" data-cartella="${cart.replace(/"/g, "&quot;")}">${name}${cart ? ` (${cart})` : ""}</option>`;
+        }).join("");
+      }
+      if (resultBox) resultBox.classList.add("hidden");
+      renderTvPopupInputs();
+      modal.classList.remove("hidden");
+    }
+
+    function renderTvPopupInputs() {
+      const catKey = document.getElementById("tv-popup-category-select")?.value || "ambo";
+      const cat = CATEGORIES.find((c) => c.key === catKey) || CATEGORIES[0];
+      const grid = document.getElementById("tv-popup-numbers-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      for (let i = 0; i < cat.maxNums; i++) {
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.min = "1";
+        inp.max = "90";
+        inp.placeholder = `N° ${i + 1}`;
+        inp.className = "tv-popup-num-input w-full rounded-xl border-2 border-[#e6d6b8] bg-white px-2.5 py-2 text-center text-sm font-extrabold text-[#1f2937]";
+        grid.appendChild(inp);
+      }
+    }
+
+    function closeTvVerifyPopup() {
+      document.getElementById("tv-verify-popup-modal")?.classList.add("hidden");
+    }
+
+    function submitTvPopupVerification() {
+      const catKey = document.getElementById("tv-popup-category-select")?.value || "ambo";
+      const winnerSelect = document.getElementById("tv-popup-winner-select");
+      const mainCatSelect = document.getElementById("verify-category");
+      const mainWinnerSelect = document.getElementById("verify-winner-name");
+      const popupInputs = Array.from(document.querySelectorAll(".tv-popup-num-input"));
+
+      if (mainCatSelect) { mainCatSelect.value = catKey; renderVerifyInputs(); }
+      if (mainWinnerSelect && winnerSelect) mainWinnerSelect.value = winnerSelect.value;
+
+      const updatedMainInputs = Array.from(document.querySelectorAll(".verify-num-input"));
+      popupInputs.forEach((pInp, idx) => {
+        if (updatedMainInputs[idx]) updatedMainInputs[idx].value = pInp.value;
+      });
+
+      checkDeclaredNumbers();
+      const mainResult = document.getElementById("verify-result-box");
+      const popupResult = document.getElementById("tv-popup-result-box");
+      if (mainResult && popupResult && !mainResult.classList.contains("hidden")) {
+        popupResult.className = mainResult.className.replace("rounded-2xl p-3.5", "mt-3 rounded-xl p-3");
+        popupResult.textContent = mainResult.textContent;
+        popupResult.classList.remove("hidden");
+      }
+    }
+
+    function applyDrawnNumber(num, shouldSpeak = true) {
+      state.lastDrawnNumber = num;
+      const itWord = ITALIAN_NUMBER_WORDS[num] || String(num);
+      const esWord = SPANISH_NUMBER_WORDS[num] || String(num);
+      const smorfia = SMORFIA_NAPOLETANA[num] || "";
+      const joke = XMAS_JOKES[(num - 1) % XMAS_JOKES.length];
+
+      document.getElementById("last-number-display").textContent = String(num);
+      document.getElementById("last-number-headline").textContent = `Numero ${num} · ${itWord}`;
+      document.getElementById("last-number-translations").textContent = `Italiano: ${itWord} · Spagnolo: ${esWord}`;
+      document.getElementById("last-number-smorfia").textContent = `Smorfia napoletana: "${smorfia}"`;
+      document.getElementById("last-number-xmas-joke").textContent = `Frase natalizia: ${joke}`;
+      document.getElementById("drawn-counter-badge").textContent = `Estratti: ${state.drawnNumbers.length} / 90`;
+      document.getElementById("recent-numbers-list").textContent = state.drawnNumbers.slice(-5).reverse().join(", ") || "—";
+      document.getElementById("header-substatus").textContent = `Ultimo numero registrato: ${num} (${itWord} / ${esWord}).`;
+
+      renderBoard();
+      triggerZoom(num);
+      if (shouldSpeak) speakOnlyNumbersBilingual(num);
+      persistArchiveToStorage(false);
+    }
+
+    function drawRandomNumber() {
+      const available = [];
+      for (let n = 1; n <= 90; n++) if (!state.drawnNumbers.includes(n)) available.push(n);
+      if (!available.length) { showToast("Tutti i 90 numeri sono gia stati estratti!"); return; }
+      const chosen = available[Math.floor(Math.random() * available.length)];
+      state.drawnNumbers.push(chosen);
+      applyDrawnNumber(chosen, true);
+    }
+
+    function submitManualNumber() {
+      const inp = document.getElementById("manual-number-input");
+      const val = parseInt((inp?.value || "").trim(), 10);
+      if (Number.isNaN(val) || val < 1 || val > 90) {
+        showToast("Inserisci un numero valido tra 1 e 90.");
+        inp?.focus();
+        return;
+      }
+      if (state.drawnNumbers.includes(val)) {
+        showToast(`Il numero ${val} e gia stato estratto!`);
+        return;
+      }
+      if (inp) inp.value = "";
+      state.drawnNumbers.push(val);
+      applyDrawnNumber(val, true);
+    }
+
+    function renderVerifyPlayerOptions() {
+      const select = document.getElementById("verify-winner-name");
+      if (!select) return;
+      const previousVal = select.value || "";
+      const activePlayers = (state.players || []).filter((p) => String(p?.name || "").trim());
+      select.innerHTML = `<option value="">Seleziona giocatore...</option>` + activePlayers.map((p) => {
+        const name = String(p.name).trim();
+        const cart = String(p.cartella || "").trim();
+        return `<option value="${name.replace(/"/g, "&quot;")}" data-cartella="${cart.replace(/"/g, "&quot;")}">${name}${cart ? ` (Cartella: ${cart})` : ""}</option>`;
+      }).join("");
+      if (previousVal && activePlayers.some((p) => String(p.name).trim() === previousVal)) select.value = previousVal;
+    }
+
+    function renderVerifyInputs() {
+      const catKey = document.getElementById("verify-category")?.value || "ambo";
+      const cat = CATEGORIES.find((c) => c.key === catKey) || CATEGORIES[0];
+      const grid = document.getElementById("verify-numbers-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      for (let i = 0; i < cat.maxNums; i++) {
+        const input = document.createElement("input");
+        input.type = "number";
+        input.min = "1";
+        input.max = "90";
+        input.placeholder = `Numero ${i + 1}`;
+        input.className = "verify-num-input w-full rounded-xl border-2 border-[#e6d6b8] bg-white px-2.5 py-2 text-center text-sm font-extrabold text-[#1f2937]";
+        grid.appendChild(input);
+      }
+      document.getElementById("verify-result-box")?.classList.add("hidden");
+    }
+
+    function openWorldChristmasModal(completedCatLabel, nextCatLabel) {
+      const modal = document.getElementById("world-christmas-modal");
+      if (!modal) return;
+      const special = WORLD_CHRISTMAS_SPECIALS[pendingWorldModalState.specialIndex % WORLD_CHRISTMAS_SPECIALS.length];
+      pendingWorldModalState.specialIndex += 1;
+      pendingWorldModalState.open = true;
+      pendingWorldModalState.completedCatLabel = completedCatLabel;
+      pendingWorldModalState.nextCatLabel = nextCatLabel;
+      document.getElementById("world-modal-category-badge").textContent = `${completedCatLabel} completato!`;
+      document.getElementById("world-modal-title").textContent = special.title;
+      document.getElementById("world-modal-place").textContent = special.place;
+      document.getElementById("world-modal-menu-desc").textContent = special.menuDesc;
+      document.getElementById("world-modal-tradition-desc").textContent = special.traditionDesc;
+      document.getElementById("world-modal-greeting").textContent = special.greeting;
+      document.getElementById("continue-next-category-btn").textContent = nextCatLabel
+        ? `Continua con la categoria: ${nextCatLabel}`
+        : "Continua sulla tombola";
+      modal.classList.remove("hidden");
+    }
+
+    function closeWorldChristmasModalAndAdvance() {
+      document.getElementById("world-christmas-modal")?.classList.add("hidden");
+      const nextLabel = pendingWorldModalState.nextCatLabel;
+      pendingWorldModalState.open = false;
+      showToast(nextLabel ? `Passiamo a: ${nextLabel}!` : "Tutte le categorie previste sono completate!");
+    }
+
+    function readQuantitiesFromSetup() {
+      const ambo = Math.max(0, Math.min(20, parseInt(document.getElementById("qty-ambo")?.value || "1", 10) || 0));
+      const terna = Math.max(0, Math.min(20, parseInt(document.getElementById("qty-terna")?.value || "1", 10) || 0));
+      const quaterna = Math.max(0, Math.min(20, parseInt(document.getElementById("qty-quaterna")?.value || "1", 10) || 0));
+      const cinquina = Math.max(0, Math.min(20, parseInt(document.getElementById("qty-cinquina")?.value || "1", 10) || 0));
+      const tombola = Math.max(1, Math.min(20, parseInt(document.getElementById("qty-tombola")?.value || "1", 10) || 1));
+      state.quantities = { ambo, terna, quaterna, cinquina, tombola };
+      const firstActive = CATEGORIES.findIndex((c) => state.quantities[c.key] > 0);
+      state.activeCategoryIndex = firstActive >= 0 ? firstActive : 4;
+    }
+
+    function getActiveCategory() {
+      return CATEGORIES[state.activeCategoryIndex] || CATEGORIES[4];
+    }
+
+    function renderCategoriesPanel() {
+      const container = document.getElementById("categories-progress-list");
+      const activeCat = getActiveCategory();
+      const badge = document.getElementById("playing-for-badge");
+      if (badge) {
+        badge.className = `category-pill-active inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs sm:text-sm font-black ${activeCat.themeClass}`;
+        badge.textContent = `Giochiamo per: ${activeCat.playingPhrase}`;
+      }
+      const tag = document.getElementById("active-category-tag");
+      if (tag) {
+        tag.className = `category-pill-active px-3 py-1 rounded-full text-xs font-extrabold ${activeCat.themeClass}`;
+        tag.textContent = `In corso: ${activeCat.label}`;
+      }
+      const winBtn = document.getElementById("declare-win-btn");
+      const winLabel = document.getElementById("declare-win-label");
+      if (winBtn && winLabel) {
+        winBtn.className = `w-full py-3 px-4 rounded-xl font-black text-sm border-2 transition cursor-pointer category-pill-active ${activeCat.themeClass}`;
+        winLabel.textContent = `Ho fatto ${activeCat.label}!`;
+      }
+      if (!container) return;
+      container.innerHTML = CATEGORIES.map((cat, idx) => {
+        const total = state.quantities[cat.key] || 0;
+        const won = state.wonCounts[cat.key] || 0;
+        const isActive = idx === state.activeCategoryIndex && total > 0 && won < total;
+        const isDone = total > 0 && won >= total;
+        return `
+          <div class="category-row-card ${cat.themeClass} ${isActive ? "is-active" : ""} p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-black text-sm text-[#1f2937]">${cat.label}</div>
+              <div class="text-xs text-[#64748b]">Premi assegnati: ${won} / ${total}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isDone ? "bg-[#dcfce7] text-[#14532d]" : isActive ? "category-pill-active" : "bg-[#f3f4f6] text-[#4b5563]"}">
+              ${total === 0 ? "Disattivata" : isDone ? "Completata" : isActive ? "In corso" : "In attesa"}
+            </span>
+          </div>
+        `;
+      }).join("");
+      syncTvHud();
+    }
+
+    function setGameMode(mode) {
+      state.gameMode = mode === "manuale" ? "manuale" : "digitale";
+      const isManual = state.gameMode === "manuale";
+      document.getElementById("mode-digital-btn")?.classList.toggle("is-selected-digital", !isManual);
+      document.getElementById("mode-manual-btn")?.classList.toggle("is-selected-manual", isManual);
+      const pill = document.getElementById("selected-mode-pill");
+      if (pill) pill.textContent = isManual ? "Tombola Manuale" : "Tombola Digitale";
+      const chip = document.getElementById("active-mode-chip");
+      if (chip) chip.textContent = isManual ? "Tombola Manuale" : "Tombola Digitale";
+      const drawTitle = document.getElementById("draw-section-title");
+      if (drawTitle) drawTitle.textContent = isManual ? "Inserimento Manuale Numero" : "Estrazione Numero";
+      document.getElementById("digital-draw-controls")?.classList.toggle("hidden", isManual);
+      document.getElementById("manual-draw-controls")?.classList.toggle("hidden", !isManual);
+      syncTvHud();
+    }
+
+    function setVoiceGender(gender) {
+      state.voiceGender = gender === "uomo" ? "uomo" : "donna";
+      document.getElementById("setup-voice-donna")?.classList.toggle("is-selected-voice", state.voiceGender === "donna");
+      document.getElementById("setup-voice-uomo")?.classList.toggle("is-selected-voice", state.voiceGender === "uomo");
+      const chip = document.getElementById("active-voice-chip");
+      if (chip) chip.textContent = state.voiceGender === "uomo" ? "Voce Uomo" : "Voce Donna";
+    }
+
+    function updateMusicUI() {
+      const toggleBtn = document.getElementById("toggle-music-btn");
+      const titleEl = document.getElementById("current-song-title");
+      const song = CHRISTMAS_SONGS[state.songIndex] || CHRISTMAS_SONGS[0];
+      if (toggleBtn) toggleBtn.textContent = state.musicEnabled ? "Canzoni: ON" : "Canzoni: OFF";
+      if (titleEl) titleEl.textContent = song.title;
+    }
+
+    function persistArchiveToStorage(showMsg) {
+      try {
+        localStorage.setItem("tombola_natale_2026_state", JSON.stringify({
+          gameMode: state.gameMode,
+          quantities: state.quantities,
+          wonCounts: state.wonCounts,
+          activeCategoryIndex: state.activeCategoryIndex,
+          voiceGender: state.voiceGender,
+          drawnNumbers: state.drawnNumbers,
+          lastDrawnNumber: state.lastDrawnNumber,
+          winners: state.winners,
+          albumMemories: state.albumMemories,
+          players: state.players,
+          roomCode: state.roomCode
+        }));
+        if (showMsg) showToast("Partita salvata nel browser!");
+      } catch (e) {
+        if (showMsg) showToast("Impossibile salvare nel browser.");
+      }
+    }
+
+    function loadArchiveFromStorage() {
+      try {
+        const raw = localStorage.getItem("tombola_natale_2026_state");
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") Object.assign(state, parsed);
+      } catch (e) {}
+    }
+
+    function updateResumeBannerUI() {
+      const banner = document.getElementById("resume-game-banner");
+      if (!banner) return;
+      const hasSaved = (state.drawnNumbers && state.drawnNumbers.length > 0) || (state.winners && state.winners.length > 0);
+      banner.classList.toggle("hidden", !hasSaved);
+    }
+
+    function normalizePersonName(name) {
+      return String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function getSearchQueryState() {
+      return {
+        nameVal: (document.getElementById("search-winner-input")?.value || "").trim(),
+        yearVal: document.getElementById("search-year-select")?.value || "all"
+      };
+    }
+
+    function hasActiveSearchFilter() {
+      const { nameVal, yearVal } = getSearchQueryState();
+      return Boolean(nameVal) || yearVal !== "all";
+    }
+
+    function syncSearchYearOptions() {
+      const select = document.getElementById("search-year-select");
+      if (!select) return;
+      const previousVal = select.value || "all";
+      const yearsSet = new Set();
+      state.winners.forEach((w) => yearsSet.add(String(w.year || new Date().getFullYear())));
+      state.albumMemories.forEach((m) => yearsSet.add(String(m.year || new Date().getFullYear())));
+      const sortedYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
+      select.innerHTML = `<option value="all">Tutti gli anni</option>` + sortedYears.map((yr) => `<option value="${yr}">${yr}</option>`).join("");
+      select.value = (previousVal === "all" || sortedYears.includes(previousVal)) ? previousVal : "all";
+    }
+
+    function renderWinnersList() {
+      const list = document.getElementById("winners-list");
+      const badge = document.getElementById("winners-count-badge");
+      syncSearchYearOptions();
+      const { nameVal, yearVal } = getSearchQueryState();
+      const filteredWinners = state.winners.filter((w) => {
+        const yr = String(w.year || new Date().getFullYear());
+        if (yearVal !== "all" && yr !== yearVal) return false;
+        if (!nameVal) return true;
+        return normalizePersonName(w.winnerName).includes(normalizePersonName(nameVal));
+      });
+      if (badge) {
+        badge.textContent = hasActiveSearchFilter()
+          ? `${filteredWinners.length} / ${state.winners.length} vincite`
+          : `${state.winners.length} ${state.winners.length === 1 ? "vincita" : "vincite"}`;
+      }
+      if (!list) return;
+      if (!filteredWinners.length) {
+        list.innerHTML = `<div class="light-subcard p-4 text-center text-sm text-[#64748b]">Nessun vincitore registrato finora.</div>`;
+        return;
+      }
+      list.innerHTML = filteredWinners.map((w) => `
+        <div class="light-subcard p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <div class="font-black text-sm text-[#1f2937]">${w.winnerName} · <span class="text-[#c62828]">${w.catLabel}</span> <span class="text-xs text-[#64748b]">(${w.year || new Date().getFullYear()})</span></div>
+            <div class="text-xs text-[#5b6472]">Cartella: <strong>${w.cartella}</strong> · Numeri: <strong>${w.numbers.join(", ")}</strong></div>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white border border-[#e5d5b5] text-[#64748b]">Convalidato</span>
+        </div>
+      `).join("");
+    }
+
+    function checkDeclaredNumbers() {
+      const catKey = document.getElementById("verify-category")?.value || "ambo";
+      const cat = CATEGORIES.find((c) => c.key === catKey) || CATEGORIES[0];
+      const winnerSelect = document.getElementById("verify-winner-name");
+      const winnerName = (winnerSelect?.value || "").trim();
+      const selectedOption = winnerSelect?.options?.[winnerSelect.selectedIndex];
+      const cartella = (selectedOption?.getAttribute("data-cartella") || "").trim();
+      const inputs = Array.from(document.querySelectorAll(".verify-num-input"));
+      const entered = [];
+
+      for (const inp of inputs) {
+        const raw = (inp.value || "").trim();
+        if (!raw) continue;
+        const n = parseInt(raw, 10);
+        if (Number.isNaN(n) || n < 1 || n > 90) { showToast("Inserisci solo numeri validi da 1 a 90."); return; }
+        if (entered.includes(n)) { showToast(`Hai ripetuto il numero ${n}.`); return; }
+        entered.push(n);
+      }
+
+      const box = document.getElementById("verify-result-box");
+      if (!box) return;
+      box.classList.remove("hidden");
+
+      if (cat.key !== "tombola" && entered.length !== cat.maxNums) {
+        box.className = "rounded-2xl p-3.5 border-2 text-sm font-bold bg-[#fffbeb] border-[#f59e0b] text-[#92400e]";
+        box.textContent = `Per ${cat.label} devi inserire esattamente ${cat.maxNums} numeri.`;
+        return;
+      }
+
+      const missing = entered.filter((n) => !state.drawnNumbers.includes(n));
+      if (missing.length > 0) {
+        box.className = "rounded-2xl p-3.5 border-2 text-sm font-bold leading-relaxed bg-[#fef2f2] border-[#f87171] text-[#991b1b]";
+        box.textContent = `Vincita NON valida: i seguenti numeri non sono ancora usciti: ${missing.join(", ")}.`;
+        return;
+      }
+
+      // Controllo "da sceriffo" sulle cartelle digitali (QR)
+      const matchedPlayer = (state.players || []).find((p) => {
+        const pName = String(p?.name || "").trim().toLowerCase();
+        const pCart = String(p?.cartella || "").trim().toLowerCase();
+        if (cartella && pCart && pCart === cartella.toLowerCase()) return true;
+        return Boolean(winnerName) && pName === winnerName.toLowerCase();
+      });
+
+      if (matchedPlayer && matchedPlayer.type === "digitale" && Array.isArray(matchedPlayer.cardNumbers)) {
+        const cardRows = matchedPlayer.cardNumbers.map((row) =>
+          (Array.isArray(row) ? row : []).filter((n) => typeof n === "number")
+        );
+        const allCardNums = new Set(cardRows.flat());
+        const notInCard = entered.filter((n) => !allCardNums.has(n));
+
+        if (notInCard.length > 0) {
+          box.className = "rounded-2xl p-3.5 border-2 text-sm font-bold leading-relaxed bg-[#fef2f2] border-[#ef4444] text-[#991b1b]";
+          box.textContent = `ALLARME SCERIFFO: ${matchedPlayer.name} (${matchedPlayer.cartella}) ha dichiarato numeri NON presenti sulla sua cartella digitale: ${notInCard.join(", ")}.`;
+          showToast("Controllo sceriffo: numeri non presenti nella cartella digitale!");
+          return;
+        }
+
+        if (cat.key !== "tombola") {
+          const sameRowExists = cardRows.some((rowNums) => entered.every((n) => rowNums.includes(n)));
+          if (!sameRowExists) {
+            box.className = "rounded-2xl p-3.5 border-2 text-sm font-bold leading-relaxed bg-[#fef2f2] border-[#ef4444] text-[#991b1b]";
+            box.textContent = `ALLARME SCERIFFO: per ${cat.label} i numeri ${entered.join(", ")} devono trovarsi tutti sulla STESSA riga della cartella ${matchedPlayer.cartella}!`;
+            showToast(`Controllo sceriffo: ${cat.label} non sulla stessa riga!`);
+            return;
+          }
+        } else if (entered.length > allCardNums.size) {
+          box.className = "rounded-2xl p-3.5 border-2 text-sm font-bold leading-relaxed bg-[#fef2f2] border-[#ef4444] text-[#991b1b]";
+          box.textContent = `ALLARME SCERIFFO: la cartella ${matchedPlayer.cartella} contiene ${allCardNums.size} numeri, non ${entered.length}.`;
+          return;
+        }
+      }
+
+      if (!winnerName || !cartella) {
+        const missingFields = [];
+        if (!winnerName) missingFields.push("Nome di chi dichiara");
+        if (!cartella) missingFields.push("numero / nome Cartella");
+        box.className = "rounded-2xl p-3.5 border-2 text-sm font-bold leading-relaxed bg-[#fffbeb] border-[#f59e0b] text-[#92400e]";
+        box.textContent = `I numeri ${entered.join(", ")} sono giusti! Seleziona ${missingFields.join(" e ")} e poi premi "Controlla Numeri" per salvare il vincitore.`;
+        showToast(`Seleziona ${missingFields.join(" e ")} per salvare il vincitore!`);
+        winnerSelect?.focus();
+        return;
+      }
+
+      state.wonCounts[cat.key] = (state.wonCounts[cat.key] || 0) + 1;
+      state.winners.unshift({
+        winnerName,
+        catLabel: cat.label,
+        cartella,
+        numbers: entered,
+        year: new Date().getFullYear()
+      });
+
+      const prevCatIndex = state.activeCategoryIndex;
+      const categoryFinished = state.wonCounts[cat.key] >= state.quantities[cat.key];
+      let nextCatLabel = "";
+      if (categoryFinished) {
+        for (let i = 0; i < CATEGORIES.length; i++) {
+          const c = CATEGORIES[i];
+          if (state.quantities[c.key] > 0 && state.wonCounts[c.key] < state.quantities[c.key]) {
+            state.activeCategoryIndex = i;
+            nextCatLabel = c.label;
+            break;
+          }
+        }
+      }
+
+      box.className = "rounded-2xl p-3.5 border-2 text-sm font-bold leading-relaxed bg-[#eefaf3] border-[#34d399] text-[#065f46]";
+      box.textContent = `Vincita CONVALIDATA e salvata per ${winnerName} (${cat.label} · ${cartella})!`;
+
+      renderCategoriesPanel();
+      renderWinnersList();
+      persistArchiveToStorage(false);
+
+      if (categoryFinished || prevCatIndex !== state.activeCategoryIndex) {
+        openWorldChristmasModal(cat.label, nextCatLabel);
+      } else {
+        showToast(`Vincitore ${winnerName} salvato per ${cat.label}!`);
+      }
+    }
+
+    function renderAlbumCollage() {
+      const grid = document.getElementById("album-collage-grid");
+      const badge = document.getElementById("album-count-badge");
+      if (!grid) return;
+      syncSearchYearOptions();
+      if (badge) badge.textContent = `${state.albumMemories.length} foto ricordo`;
+      if (!state.albumMemories.length) {
+        grid.innerHTML = `<div class="light-subcard p-5 text-center text-sm text-[#64748b] sm:col-span-2">Nessuna foto caricata nell'album.</div>`;
+        return;
+      }
+      grid.innerHTML = state.albumMemories.map((item) => `
+        <article class="collage-card">
+          <div class="collage-photo-frame"><img src="${item.dataUrl}" alt="Ricordo ${item.year}" /></div>
+          <div class="p-3.5 space-y-1">
+            <div class="text-xs font-extrabold text-[#15643b]">Anno ${item.year} · ${item.savedDate}</div>
+            <div class="text-sm font-black text-[#1f2937]">${item.winnersText}</div>
+            <div class="text-xs text-[#334155]">${item.storyText}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Errore lettura file"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAddAlbumMemories() {
+      const fileInput = document.getElementById("album-photo-input");
+      const winnersInput = document.getElementById("album-winners-caption");
+      const storyInput = document.getElementById("album-match-story");
+      const files = Array.from(fileInput?.files || []).filter((f) => f.type.startsWith("image/"));
+      if (!files.length) { showToast("Seleziona almeno una foto ricordo."); return; }
+      const winnersText = (winnersInput?.value || "").trim() || "Vincitori della tombolata";
+      const storyText = (storyInput?.value || "").trim() || "Bella serata di Natale!";
+      const now = new Date();
+      const savedDate = now.toLocaleDateString("it-IT", { day: "2-digit", month: "short", year: "numeric" });
+      for (const file of files) {
+        const dataUrl = await readFileAsDataUrl(file);
+        state.albumMemories.unshift({ id: `${Date.now()}-${Math.random()}`, dataUrl, year: now.getFullYear(), winnersText, storyText, savedDate });
+      }
+      if (fileInput) fileInput.value = "";
+      renderAlbumCollage();
+      persistArchiveToStorage(false);
+      showToast("Foto aggiunta al collage!");
+    }
+
+    function resetWholeTombolata() {
+      state.wonCounts = { ambo: 0, terna: 0, quaterna: 0, cinquina: 0, tombola: 0 };
+      state.drawnNumbers = [];
+      state.lastDrawnNumber = null;
+      state.winners = [];
+      document.getElementById("last-number-display").textContent = "--";
+      document.getElementById("last-number-headline").textContent = "Nessun numero estratto";
+      document.getElementById("drawn-counter-badge").textContent = "Estratti: 0 / 90";
+      document.getElementById("recent-numbers-list").textContent = "—";
+      renderBoard();
+      renderCategoriesPanel();
+      renderWinnersList();
+      renderDigitalCardsGallery();
+      persistArchiveToStorage(false);
+      showToast("Nuova tombolata pronta!");
+    }
+
+    function bindAllEvents() {
+      document.getElementById("mode-digital-btn")?.addEventListener("click", () => { setGameMode("digitale"); showToast("Tombola Digitale selezionata."); });
+      document.getElementById("mode-manual-btn")?.addEventListener("click", () => { setGameMode("manuale"); showToast("Tombola Manuale selezionata."); });
+      document.getElementById("setup-voice-donna")?.addEventListener("click", () => { setVoiceGender("donna"); showToast("Voce Donna selezionata."); });
+      document.getElementById("setup-voice-uomo")?.addEventListener("click", () => { setVoiceGender("uomo"); showToast("Voce Uomo selezionata."); });
+
+      document.getElementById("start-game-btn")?.addEventListener("click", () => {
+        if (!savePlayerNamesAndValidate()) return;
+        readQuantitiesFromSetup();
+        document.getElementById("setup-screen")?.classList.add("hidden");
+        document.getElementById("game-screen")?.classList.remove("hidden");
+        setGameMode(state.gameMode);
+        setVoiceGender(state.voiceGender);
+        renderBoard();
+        renderCategoriesPanel();
+        renderWinnersList();
+        renderVerifyPlayerOptions();
+        renderVerifyInputs();
+        renderAlbumCollage();
+        updateMusicUI();
+        showToast("Tombolata avviata!");
+      });
+
+      document.getElementById("resume-game-btn")?.addEventListener("click", () => {
+        document.getElementById("setup-screen")?.classList.add("hidden");
+        document.getElementById("game-screen")?.classList.remove("hidden");
+        setGameMode(state.gameMode);
+        setVoiceGender(state.voiceGender);
+        renderBoard();
+        renderCategoriesPanel();
+        renderWinnersList();
+        renderVerifyPlayerOptions();
+        renderVerifyInputs();
+        renderAlbumCollage();
+        showToast("Partita ripresa!");
+      });
+
+      document.getElementById("open-qr-modal-btn")?.addEventListener("click", () => {
+        renderDigitalCardsGallery();
+        document.getElementById("qr-share-modal")?.classList.remove("hidden");
+      });
+      document.getElementById("close-qr-modal-btn")?.addEventListener("click", () => {
+        document.getElementById("qr-share-modal")?.classList.add("hidden");
+      });
+      document.getElementById("qr-player-filter-select")?.addEventListener("change", (e) => {
+        state.focusedPlayerCartella = e.target?.value || "all";
+        renderDigitalCardsGallery();
+      });
+      document.getElementById("clear-player-focus-btn")?.addEventListener("click", () => {
+        state.focusedPlayerCartella = "all";
+        renderDigitalCardsGallery();
+      });
+      document.getElementById("copy-room-code-btn")?.addEventListener("click", () => {
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(state.roomCode).catch(() => {});
+        showToast(`Codice stanza ${state.roomCode} copiato!`);
+      });
+
+      document.getElementById("add-player-btn")?.addEventListener("click", () => {
+        state.players.push({ name: "", cartella: "", type: "digitale", cardNumbers: generateClassicTombolaCard(), luckyNumber: null });
+        renderSetupPlayers();
+      });
+
+      document.getElementById("generate-all-digital-btn")?.addEventListener("click", () => {
+        let generatedCount = 0;
+        state.players = state.players.map((p) => {
+          if (p.type === "digitale") {
+            generatedCount += 1;
+            return { ...p, cartella: `QR-${generatedCount}`, cardNumbers: generateClassicTombolaCard(p.luckyNumber || null) };
+          }
+          return p;
+        });
+        renderSetupPlayers();
+        showToast(generatedCount > 0 ? `Generate ${generatedCount} cartelle casuali per Digitale (QR)!` : "Nessun giocatore Digitale (QR).");
+      });
+
+      document.getElementById("clear-player-cartellas-btn")?.addEventListener("click", () => {
+        let qrCounter = 0;
+        state.players = state.players.map((p) => {
+          if (p.type === "digitale") { qrCounter += 1; return { ...p, cartella: `QR-${qrCounter}` }; }
+          return { ...p, cartella: "" };
+        });
+        renderSetupPlayers();
+        persistArchiveToStorage(false);
+        showToast("Numeri cartella fisica azzerati.");
+      });
+
+      document.getElementById("save-game-btn")?.addEventListener("click", () => persistArchiveToStorage(true));
+      document.getElementById("export-pdf-winners-btn")?.addEventListener("click", () => window.print());
+      document.getElementById("open-setup-btn")?.addEventListener("click", () => {
+        document.getElementById("game-screen")?.classList.add("hidden");
+        document.getElementById("setup-screen")?.classList.remove("hidden");
+        renderSetupPlayers();
+        updateResumeBannerUI();
+      });
+      document.getElementById("toggle-music-btn")?.addEventListener("click", () => {
+        state.musicEnabled = !state.musicEnabled;
+        updateMusicUI();
+      });
+      document.getElementById("next-song-btn")?.addEventListener("click", () => {
+        state.songIndex = (state.songIndex + 1) % CHRISTMAS_SONGS.length;
+        updateMusicUI();
+      });
+      document.getElementById("quick-new-tombolata-btn")?.addEventListener("click", resetWholeTombolata);
+      document.getElementById("toggle-tv-mode-btn")?.addEventListener("click", () => {
+        const isTv = document.body.classList.toggle("tv-mode-active");
+        document.getElementById("toggle-tv-mode-btn").textContent = isTv ? "Esci da TV" : "Modalita TV";
+        renderBoard();
+      });
+      document.getElementById("tv-draw-number-btn")?.addEventListener("click", drawRandomNumber);
+      document.getElementById("tv-submit-manual-btn")?.addEventListener("click", () => {
+        const src = document.getElementById("tv-manual-number-input");
+        const dst = document.getElementById("manual-number-input");
+        if (src && dst) dst.value = src.value;
+        submitManualNumber();
+        if (src) src.value = "";
+      });
+      document.getElementById("tv-manual-number-input")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); document.getElementById("tv-submit-manual-btn")?.click(); }
+      });
+      document.getElementById("tv-exit-mode-btn")?.addEventListener("click", () => {
+        document.body.classList.remove("tv-mode-active");
+        document.getElementById("toggle-tv-mode-btn").textContent = "Modalita TV";
+      });
+      document.getElementById("tv-top-exit-btn")?.addEventListener("click", () => {
+        closeTvVerifyPopup();
+        document.body.classList.remove("tv-mode-active");
+        document.getElementById("toggle-tv-mode-btn").textContent = "Modalita TV";
+      });
+      document.getElementById("tv-open-verify-popup-btn")?.addEventListener("click", openTvVerifyPopup);
+      document.getElementById("close-tv-verify-popup-btn")?.addEventListener("click", closeTvVerifyPopup);
+      document.getElementById("tv-popup-return-btn")?.addEventListener("click", closeTvVerifyPopup);
+      document.getElementById("tv-popup-category-select")?.addEventListener("change", renderTvPopupInputs);
+      document.getElementById("tv-popup-check-btn")?.addEventListener("click", submitTvPopupVerification);
+      document.getElementById("draw-number-btn")?.addEventListener("click", drawRandomNumber);
+      document.getElementById("submit-manual-number-btn")?.addEventListener("click", submitManualNumber);
+      document.getElementById("manual-number-input")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); submitManualNumber(); }
+      });
+      document.getElementById("repeat-single-number-btn")?.addEventListener("click", () => {
+        if (state.lastDrawnNumber === null) { showToast("Nessun numero estratto da ripetere."); return; }
+        triggerZoom(state.lastDrawnNumber);
+        speakOnlyNumbersBilingual([state.lastDrawnNumber]);
+      });
+      document.getElementById("repeat-all-numbers-btn")?.addEventListener("click", () => {
+        if (!state.drawnNumbers.length) { showToast("Nessun numero estratto finora."); return; }
+        speakOnlyNumbersBilingual(state.drawnNumbers);
+      });
+      document.getElementById("declare-win-btn")?.addEventListener("click", () => {
+        const activeCat = getActiveCategory();
+        const sel = document.getElementById("verify-category");
+        if (sel) { sel.value = activeCat.key; renderVerifyInputs(); }
+        document.getElementById("verify-winner-name")?.focus();
+      });
+      document.getElementById("verify-category")?.addEventListener("change", renderVerifyInputs);
+      document.getElementById("check-numbers-btn")?.addEventListener("click", checkDeclaredNumbers);
+      document.getElementById("continue-next-category-btn")?.addEventListener("click", closeWorldChristmasModalAndAdvance);
+      document.getElementById("clear-verify-btn")?.addEventListener("click", () => {
+        const nameSel = document.getElementById("verify-winner-name");
+        if (nameSel) nameSel.value = "";
+        renderVerifyInputs();
+      });
+      document.getElementById("add-album-photo-btn")?.addEventListener("click", handleAddAlbumMemories);
+      document.getElementById("save-archive-btn")?.addEventListener("click", () => persistArchiveToStorage(true));
+      document.getElementById("search-winner-input")?.addEventListener("input", renderWinnersList);
+      document.getElementById("search-year-select")?.addEventListener("change", renderWinnersList);
+      document.getElementById("reset-search-filters-btn")?.addEventListener("click", () => {
+        document.getElementById("search-winner-input").value = "";
+        document.getElementById("search-year-select").value = "all";
+        renderWinnersList();
+      });
+      document.getElementById("clear-album-fields-btn")?.addEventListener("click", () => {
+        document.getElementById("album-photo-input").value = "";
+        document.getElementById("album-winners-caption").value = "";
+        document.getElementById("album-match-story").value = "";
+      });
+    }
+
+    loadArchiveFromStorage();
+    applyUrlPlayerFocus();
+    renderSetupPlayers();
+    bindAllEvents();
+    updateResumeBannerUI();
+  </script>
+</body>
+</html>
+```

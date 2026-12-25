@@ -160,9 +160,12 @@
   <section id="player-qr-view" class="hidden min-h-screen p-4 sm:p-6 flex items-center justify-center">
     <div class="light-card w-full max-w-2xl p-5 sm:p-7 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#eefaf3] text-[#15643b] border border-[#b9e6cb]">
-          Cartella Digitale Interattiva
-        </span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="pqv-back-btn" type="button" class="btn-soft py-1.5 px-3 text-xs cursor-pointer">← Torna indietro</button>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#eefaf3] text-[#15643b] border border-[#b9e6cb]">
+            Cartella Digitale Interattiva
+          </span>
+        </div>
         <span id="pqv-room-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#fff3d6] text-[#8d5a06] border border-[#f2d492]">
           Stanza: NATALE-86
         </span>
@@ -368,9 +371,4 @@
           <div class="border-t border-[#efe3cc] pt-2.5 space-y-1 text-xs sm:text-sm">
             <div><strong class="text-[#991b1b]">Smorfia napoletana:</strong> <span id="smorfia-text">—</span></div>
             <div id="christmas-phrase" class="italic text-[#15803d] font-semibold">Frase natalizia: in attesa del primo numero...</div>
-            <div class="text-[11px] font-extrabold text-[#5b6472] pt-1">ULTIMI ESTRATTI: <span id="recent-numbers-text">—</span></div>
-          </div>
-        </div>
-
-        <div id="manual-input-wrap" class="hidden flex gap-2">
-          <input id="manual-number-input" type="number" min="1" max="
+            <div class="text-[11px] font-extrabold text-[#5b6472] pt-1">ULTIMI ESTRATTI: <span 
